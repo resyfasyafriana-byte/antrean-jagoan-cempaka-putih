@@ -599,6 +599,14 @@
           <label for="shiftSelect">Shift</label>
           <select id="shiftSelect"><option value="">-- Memuat shift... --</option></select>
 
+          <label for="kendalaSelect">Kendala</label>
+          <select id="kendalaSelect">
+            <option value="">-- Pilih Kendala --</option>
+            <option value="Cart">Cart</option>
+            <option value="Es Batu">Es Batu</option>
+            <option value="Lainnya (Inout Isu)">Lainnya (Inout Isu)</option>
+          </select>
+
           <div class="footer-rule-note">
             Ambil antrean hanya di depot dan tunggu sampai giliran mu.
           </div>
@@ -720,7 +728,7 @@
     let jagoanMap = {};
     let isAdminUnlocked = false;
     let latestQueue = [];
-    let currentOnShiftAdmins = ["Admin On-Shift 1", "Admin On-Shift 2"];
+    let currentOnShiftAdmins = [];
     let activeTicketNumber = null;
     let hasAlertedCurrentTicket = false;
     let pollTimer = null;
@@ -737,6 +745,7 @@
     const jagoanOnShiftText = document.getElementById("jagoanOnShiftText");
     const jagoanSelect = document.getElementById("jagoanSelect");
     const shiftSelect = document.getElementById("shiftSelect");
+    const kendalaSelect = document.getElementById("kendalaSelect");
     const ambilBtn = document.getElementById("ambilBtn");
     const ambilLagiBtn = document.getElementById("ambilLagiBtn");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -868,15 +877,19 @@
       if (!activeTicketNumber || ticketBox.classList.contains("hidden")) return;
       ticketAfterInfo.textContent = getAfterWhoText(orderedItems, activeTicketNumber);
 
+      const adminLabel = currentOnShiftAdmins.length
+        ? currentOnShiftAdmins.join(", ")
+        : "Belum ada admin aktif di MasterAdmin";
+
       const mine = orderedItems.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
       const isCalled = mine && String(mine.status || "").toLowerCase().includes("panggil");
 
       if (mine && mine.adminPemanggil) {
         ticketAdminInfo.textContent = isCalled
           ? `Dipanggil oleh admin: ${mine.adminPemanggil}`
-          : `Admin on-shift: ${currentOnShiftAdmins.join(", ")} • Admin terakhir: ${mine.adminPemanggil}`;
+          : `Admin on-shift (MasterAdmin): ${adminLabel} • Admin terakhir: ${mine.adminPemanggil}`;
       } else {
-        ticketAdminInfo.textContent = `Admin on-shift yang akan memanggil: ${currentOnShiftAdmins.join(", ")}`;
+        ticketAdminInfo.textContent = `Admin on-shift (MasterAdmin): ${adminLabel}`;
       }
 
       if (isCalled) {
@@ -893,20 +906,25 @@
     function setupOnShiftAdmins(data) {
       let list = [];
       if (Array.isArray(data.onShiftAdmins) && data.onShiftAdmins.length) {
-        list = data.onShiftAdmins;
-      } else if (data.activeAdmin) {
-        list = Array.isArray(data.activeAdmin) ? data.activeAdmin : [data.activeAdmin];
+        list = data.onShiftAdmins.map(x => String(x || "").trim()).filter(Boolean);
       } else if (Array.isArray(data.admins) && data.admins.length) {
-        list = data.admins.slice(0, 3);
-      } else {
-        list = ["Admin On-Shift 1", "Admin On-Shift 2"];
+        list = data.admins.map(x => String(x || "").trim()).filter(Boolean);
+      } else if (data.activeAdmin) {
+        const raw = Array.isArray(data.activeAdmin) ? data.activeAdmin : [data.activeAdmin];
+        list = raw.map(x => String(x || "").trim()).filter(Boolean);
       }
 
       currentOnShiftAdmins = list;
-      const joined = list.join(" • ");
-      onShiftListText.textContent = joined;
-      jagoanOnShiftText.textContent = list.join(", ");
 
+      if (!list.length) {
+        onShiftListText.textContent = "Belum ada admin aktif di MasterAdmin";
+        jagoanOnShiftText.textContent = "Belum ada admin aktif di MasterAdmin";
+        callerAdminSelect.innerHTML = `<option value="">-- Belum ada admin aktif --</option>`;
+        return;
+      }
+
+      onShiftListText.textContent = list.join(" • ");
+      jagoanOnShiftText.textContent = list.join(", ");
       callerAdminSelect.innerHTML = list
         .map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
         .join("");
@@ -1027,8 +1045,9 @@
     ambilBtn.addEventListener("click", async () => {
       const namaJagoan = jagoanSelect.value;
       const shift = shiftSelect.value;
-      if (!namaJagoan || !shift) {
-        alert("Pilih nama jagoan dan shift dulu ya.");
+      const kendala = kendalaSelect.value;
+      if (!namaJagoan || !shift || !kendala) {
+        alert("Pilih nama jagoan, shift, dan kendala dulu ya.");
         return;
       }
 
@@ -1050,7 +1069,7 @@
         ambilBtn.textContent = "Memproses antrean...";
 
         const rank = jagoanMap[namaJagoan] || "Reguler";
-        const json = await postAction({ action: "takeTicket", namaJagoan, rank, shift, jarakMeter: jarakBulat });
+        const json = await postAction({ action: "takeTicket", namaJagoan, rank, shift, kendala, jarakMeter: jarakBulat });
         if (!json.ok) {
           alert("Gagal ambil nomor: " + json.error);
           return;
@@ -1062,7 +1081,7 @@
 
         ticketNumber.textContent = nomorAntrean;
         ticketGreeting.textContent = getSapaanByRank(rank);
-        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Masuk: ${waktuMasuk}`;
+        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendala} • Masuk: ${waktuMasuk}`;
         ticketBox.classList.remove("hidden");
         ambilBtn.classList.add("hidden");
 
@@ -1107,6 +1126,7 @@
       }
 
       queueList.innerHTML = ordered.map(item => {
+        const infoKendala = item.kendala ? ` • Kendala: <b>${escapeHtml(item.kendala)}</b>` : "";
         const infoAdmin = item.adminPemanggil ? ` • Dipanggil: <b>${escapeHtml(item.adminPemanggil)}</b> (${escapeHtml(item.waktuDipanggil)})` : "";
         const infoCatatan = item.catatan ? ` • Catatan: <b>${escapeHtml(item.catatan)}</b>` : "";
         const afterText = getAfterWhoText(ordered, item.nomorAntrean);
@@ -1117,7 +1137,7 @@
               <span class="pill-status">${escapeHtml(item.status)}</span>
             </div>
             <div class="queue-after">${escapeHtml(afterText)}</div>
-            <p class="queue-meta">${escapeHtml(item.rank)} • Shift: ${escapeHtml(item.shift)} • Masuk: ${escapeHtml(item.waktuMasuk)}${infoAdmin}${infoCatatan}</p>
+            <p class="queue-meta">${escapeHtml(item.rank)} • Shift: ${escapeHtml(item.shift)}${infoKendala} • Masuk: ${escapeHtml(item.waktuMasuk)}${infoAdmin}${infoCatatan}</p>
             <div class="queue-btns">
               <button class="btn-mini b-call" type="button" onclick="onCall(${item.rowIndex})">Panggil</button>
               <button class="btn-mini b-skip" type="button" onclick="onSkip(${item.rowIndex})">Lewati (Ke Akhir)</button>
@@ -1130,7 +1150,11 @@
 
     window.onCall = async function(rowIndex) {
       if (!isAdminUnlocked) return;
-      const adminName = callerAdminSelect.value || "Admin On-Shift";
+      const adminName = String(callerAdminSelect.value || "").trim();
+      if (!adminName) {
+        alert("Pilih nama admin yang sesuai dengan sheet MasterAdmin dulu.");
+        return;
+      }
       const json = await postAction({ action: "callTicket", rowIndex, adminName });
       if (!json.ok) {
         alert("Gagal memanggil: " + json.error);
