@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antrean Jagoan - Cempaka Putih</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; padding: 20px 16px 56px; background: #0f172a; color: #0f172a; }
+    .wrapper { max-width: 1080px; margin: 0 auto; }
+    .hero-card { background: linear-gradient(135deg, #1e293b, #0f172a); color: #f8fafc; border: 1px solid #334155; border-radius: 20px; padding: 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .pill { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .hero-card h1 { margin: 0 0 4px; font-size: 22px; }
+    .hero-card p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .grid-utama { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 860px) {
+      .grid-utama { grid-template-columns: 380px 1fr; align-items: start; }
+    }
+    .panel { background: #ffffff; border-radius: 18px; padding: 18px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22); }
+    .panel:last-child { margin-bottom: 0; }
+    .panel h2 { margin: 0 0 12px; font-size: 16px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 6px; color: #334155; }
+    label:first-of-type { margin-top: 0; }
+    select, .file-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; background: #f8fafc; color: #0f172a; }
+    .btn { width: 100%; padding: 12px 14px; border: none; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 12px; }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .ticket-box { margin-top: 14px; padding: 14px; border-radius: 14px; background: #eff6ff; border: 1px solid #93c5fd; }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #1d4ed8; }
+    .ticket-top strong { font-size: 22px; }
+    .ticket-greeting { margin: 10px 0 4px; font-size: 15px; font-weight: 800; }
+    .ticket-meta { display: block; color: #475569; font-size: 12px; }
+    .admin-toolbar { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 640px) {
+      .admin-toolbar { grid-template-columns: 1fr auto; align-items: end; }
+    }
+    .btn-refresh { width: auto; margin-top: 0; padding: 10px 14px; background: #e2e8f0; color: #0f172a; }
+    .queue-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .queue-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
+    .queue-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; flex-wrap: wrap; }
+    .status-badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #0f172a; }
+    .queue-sub { margin: 6px 0 0; font-size: 12px; color: #475569; }
+    .queue-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-sm { flex: 1; min-width: 96px; margin-top: 0; padding: 8px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-call { background: #16a34a; color: #ffffff; }
+    .btn-skip { background: #f59e0b; color: #0f172a; }
+    .btn-done { background: #0f172a; color: #ffffff; }
+    .meme-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+    .meme-img { width: 100%; max-height: 280px; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; background: #0f172a; }
+    .meme-caption { margin: 8px 0 2px; font-size: 13px; color: #475569; font-weight: 600; }
+    .empty-text { font-size: 13px; color: #64748b; margin: 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero-card">
+      <div>
+        <span class="pill">DEPOT CEMPAKA PUTIH</span>
+        <h1>Antrean Jagoan</h1>
+        <p>Ambil nomor antrean, cek sapaan rank, dan pantau giliran panggilan di layar admin.</p>
+      </div>
+    </header>
+
+    <main class="grid-utama">
+      <div>
+        <section class="panel">
+          <h2>1. Ambil Nomor Antrean</h2>
+          <label for="jagoanSelect">Nama Jagoan</label>
+          <select id="jagoanSelect"><option value="">-- Memuat data jagoan... --</option></select>
+
+          <label for="shiftSelect">Shift</label>
+          <select id="shiftSelect"><option value="">-- Memuat shift... --</option></select>
+
+          <button id="ambilBtn" class="btn btn-primary" type="button">Ambil Nomor Antrean</button>
+
+          <div id="ticketBox" class="ticket-box hidden">
+            <div class="ticket-top">
+              <span>NOMOR ANTREAN</span>
+              <strong id="ticketNumber">#01</strong>
+            </div>
+            <p id="ticketGreeting" class="ticket-greeting"></p>
+            <small id="ticketMeta" class="ticket-meta"></small>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>2. Meme Sambil Nunggu</h2>
+          <div class="meme-box">
+            <img id="memeImg" class="meme-img" src="" alt="Meme antrean" />
+            <p id="memeCaption" class="meme-caption"></p>
+          </div>
+          <button id="memeBtn" class="btn btn-secondary" type="button">Ganti Meme</button>
+
+          <label for="memeUploadInput">Atau Upload Gambar Meme (.jpg)</label>
+          <input id="memeUploadInput" class="file-input" type="file" accept=".jpg,.jpeg,image/jpeg" />
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>3. Daftar Antrean &amp; Panel Admin</h2>
+        <div class="admin-toolbar">
+          <div>
+            <label for="adminSelect">Admin Bertugas</label>
+            <select id="adminSelect"><option value="">-- Pilih Admin --</option></select>
+          </div>
+          <button id="refreshBtn" class="btn btn-refresh" type="button">Muat Ulang</button>
+        </div>
+        <div id="queueList" class="queue-list">
+          <p class="empty-text">Belum ada antrean hari ini.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxMEDxdVqf6ApORrmMr1Eh9wU23rIWOIdM82nNn_Hjwze1ripA1QVSMD_gXf4sCkg/exec";
+
+    let SAPAAN_RANK = {
+      "Master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
+      "Star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
+      "Reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
+      "Back Up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
+    };
+
+    let DAFTAR_MEME = [
+      { judul: "Meme #1", src: "memes/meme1.jpg", caption: "Sambil nunggu giliran" },
+      { judul: "Meme #2", src: "memes/meme2.jpg", caption: "Tetap santai, tetap gacor" },
+      { judul: "Meme #3", src: "memes/meme3.jpg", caption: "Giliran sebentar lagi" }
+    ];
+
+    let jagoanMap = {};
+    let idxMeme = 0;
+
+    const jagoanSelect = document.getElementById("jagoanSelect");
+    const shiftSelect = document.getElementById("shiftSelect");
+    const adminSelect = document.getElementById("adminSelect");
+    const ambilBtn = document.getElementById("ambilBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const ticketBox = document.getElementById("ticketBox");
+    const ticketNumber = document.getElementById("ticketNumber");
+    const ticketGreeting = document.getElementById("ticketGreeting");
+    const ticketMeta = document.getElementById("ticketMeta");
+    const queueList = document.getElementById("queueList");
+    const memeImg = document.getElementById("memeImg");
+    const memeCaption = document.getElementById("memeCaption");
+    const memeBtn = document.getElementById("memeBtn");
+    const memeUploadInput = document.getElementById("memeUploadInput");
+
+    async function loadBootstrap() {
+      const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
+      const json = await res.json();
+      if (!json.ok) {
+        alert("Gagal memuat data: " + json.error);
+        return;
+      }
+
+      const { jagoanList = [], shifts = [], admins = [], sapaanRank, memeList, queueToday = [] } = json.data;
+      if (sapaanRank && typeof sapaanRank === "object") SAPAAN_RANK = { ...SAPAAN_RANK, ...sapaanRank };
+      if (Array.isArray(memeList) && memeList.length) {
+        DAFTAR_MEME = memeList;
+        idxMeme = 0;
+      }
+
+      jagoanMap = {};
+      jagoanSelect.innerHTML = `<option value="">-- Pilih Jagoan --</option>` +
+        jagoanList.map(item => {
+          jagoanMap[item.nama] = item.rank;
+          return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.nama)} (${escapeHtml(item.rank)})</option>`;
+        }).join("");
+
+      shiftSelect.innerHTML = `<option value="">-- Pilih Shift --</option>` +
+        shifts.map(sh => `<option value="${escapeHtml(sh)}">${escapeHtml(sh)}</option>`).join("");
+
+      adminSelect.innerHTML = `<option value="">-- Pilih Admin --</option>` +
+        admins.map(adm => `<option value="${escapeHtml(adm)}">${escapeHtml(adm)}</option>`).join("");
+
+      tampilkanMeme();
+      renderQueue(queueToday);
+    }
+
+    async function postAction(payload) {
+      const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
+      return res.json();
+    }
+
+    refreshBtn.addEventListener("click", loadBootstrap);
+
+    ambilBtn.addEventListener("click", async () => {
+      const namaJagoan = jagoanSelect.value;
+      const shift = shiftSelect.value;
+      if (!namaJagoan || !shift) {
+        alert("Pilih nama jagoan dan shift dulu ya.");
+        return;
+      }
+
+      const rank = jagoanMap[namaJagoan] || "Reguler";
+      ambilBtn.disabled = true;
+      ambilBtn.textContent = "Memproses...";
+
+      try {
+        const json = await postAction({ action: "takeTicket", namaJagoan, rank, shift });
+        if (!json.ok) {
+          alert("Gagal ambil nomor: " + json.error);
+          return;
+        }
+
+        const { nomorAntrean, waktuMasuk, queueToday } = json.data;
+        ticketNumber.textContent = nomorAntrean;
+        ticketGreeting.textContent = SAPAAN_RANK[rank] || "Selamat datang dan semangat pagi!";
+        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Masuk: ${waktuMasuk}`;
+        ticketBox.classList.remove("hidden");
+        renderQueue(queueToday || []);
+      } finally {
+        ambilBtn.disabled = false;
+        ambilBtn.textContent = "Ambil Nomor Antrean";
+      }
+    });
+
+    function renderQueue(items) {
+      if (!items.length) {
+        queueList.innerHTML = `<p class="empty-text">Belum ada antrean hari ini.</p>`;
+        return;
+      }
+
+      queueList.innerHTML = items.map(item => {
+        const infoAdmin = item.adminPemanggil ? ` • Dipanggil: ${escapeHtml(item.adminPemanggil)} (${escapeHtml(item.waktuDipanggil)})` : "";
+        const infoCatatan = item.catatan ? ` • Catatan: ${escapeHtml(item.catatan)}` : "";
+        return `
+          <div class="queue-item">
+            <div class="queue-head">
+              <span>${escapeHtml(item.nomorAntrean)} — ${escapeHtml(item.namaJagoan)}</span>
+              <span class="status-badge">${escapeHtml(item.status)}</span>
+            </div>
+            <p class="queue-sub">${escapeHtml(item.rank)} • Shift: ${escapeHtml(item.shift)} • Masuk: ${escapeHtml(item.waktuMasuk)}${infoAdmin}${infoCatatan}</p>
+            <div class="queue-actions">
+              <button class="btn btn-sm btn-call" type="button" onclick="onCall(${item.rowIndex})">Panggil</button>
+              <button class="btn btn-sm btn-skip" type="button" onclick="onSkip(${item.rowIndex})">Lewati</button>
+              <button class="btn btn-sm btn-done" type="button" onclick="onComplete(${item.rowIndex})">Selesai CO</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.onCall = async function(rowIndex) {
+      const adminName = adminSelect.value;
+      if (!adminName) {
+        alert("Pilih nama admin bertugas dulu sebelum klik Panggil.");
+        return;
+      }
+      const json = await postAction({ action: "callTicket", rowIndex, adminName });
+      if (!json.ok) {
+        alert("Gagal memanggil: " + json.error);
+        return;
+      }
+      renderQueue(json.data.queueToday || []);
+    };
+
+    window.onSkip = async function(rowIndex) {
+      const catatan = prompt("Alasan dilewati (misalnya: es batu habis / belum siap):", "Es batu habis");
+      if (catatan === null) return;
+      const json = await postAction({ action: "skipTicket", rowIndex, catatan });
+      if (!json.ok) {
+        alert("Gagal melewati antrean: " + json.error);
+        return;
+      }
+      renderQueue(json.data.queueToday || []);
+    };
+
+    window.onComplete = async function(rowIndex) {
+      const json = await postAction({ action: "completeTicket", rowIndex });
+      if (!json.ok) {
+        alert("Gagal memperbarui status: " + json.error);
+        return;
+      }
+      renderQueue(json.data.queueToday || []);
+    };
+
+    function tampilkanMeme() {
+      if (!DAFTAR_MEME.length) return;
+      const item = DAFTAR_MEME[idxMeme];
+      memeImg.src = item.src;
+      memeCaption.textContent = item.caption || item.judul || "";
+    }
+
+    memeBtn.addEventListener("click", () => {
+      if (!DAFTAR_MEME.length) return;
+      idxMeme = (idxMeme + 1) % DAFTAR_MEME.length;
+      tampilkanMeme();
+    });
+
+    memeUploadInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        DAFTAR_MEME.push({ judul: file.name, src: String(reader.result), caption: file.name });
+        idxMeme = DAFTAR_MEME.length - 1;
+        tampilkanMeme();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    tampilkanMeme();
+    loadBootstrap();
+  </script>
+</body>
+</html>
