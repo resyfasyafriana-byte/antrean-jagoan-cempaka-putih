@@ -3,149 +3,849 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antrean Jagoan - Cempaka Putih</title>
+  <title>Antrean Jagoan — Depot Cempaka Putih</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { margin: 0; padding: 20px 16px 56px; background: #0f172a; color: #0f172a; }
-    .wrapper { max-width: 1080px; margin: 0 auto; }
-    .hero-card { background: linear-gradient(135deg, #1e293b, #0f172a); color: #f8fafc; border: 1px solid #334155; border-radius: 20px; padding: 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .pill { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
-    .hero-card h1 { margin: 0 0 4px; font-size: 22px; }
-    .hero-card p { margin: 0; font-size: 13px; color: #cbd5e1; }
-    .grid-utama { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 860px) {
-      .grid-utama { grid-template-columns: 380px 1fr; align-items: start; }
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #121826;
+      --bg-card-soft: #182134;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #fbbf24;
     }
-    .panel { background: #ffffff; border-radius: 18px; padding: 18px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22); }
-    .panel:last-child { margin-bottom: 0; }
-    .panel h2 { margin: 0 0 12px; font-size: 16px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 6px; color: #334155; }
+
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 18px 64px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.14), transparent 38%),
+        var(--bg-main);
+      color: var(--text);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(24, 33, 52, 0.95), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-2);
+      text-align: center;
+      line-height: 1.25;
+      padding: 4px;
+    }
+
+    .logo-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-logo-sm {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-logo-sm.primary {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--accent-2);
+    }
+
+    .badge-depot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar h1 span { color: var(--accent-2); }
+
+    .topbar p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .topbar-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid var(--border);
+      min-width: 118px;
+    }
+
+    .stat-chip small { display: block; font-size: 11px; color: var(--muted); }
+    .stat-chip strong { font-size: 16px; font-weight: 800; color: var(--text); }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-layout {
+        grid-template-columns: 410px 1fr;
+        align-items: start;
+      }
+    }
+
+    .left-stack { display: flex; flex-direction: column; gap: 20px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+    }
+
     label:first-of-type { margin-top: 0; }
-    select, .file-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; background: #f8fafc; color: #0f172a; }
-    .btn { width: 100%; padding: 12px 14px; border: none; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 12px; }
-    .btn-primary { background: #2563eb; color: #ffffff; }
-    .btn-secondary { background: #e2e8f0; color: #0f172a; }
-    .ticket-box { margin-top: 14px; padding: 14px; border-radius: 14px; background: #eff6ff; border: 1px solid #93c5fd; }
-    .ticket-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #1d4ed8; }
-    .ticket-top strong { font-size: 22px; }
-    .ticket-greeting { margin: 10px 0 4px; font-size: 15px; font-weight: 800; }
-    .ticket-meta { display: block; color: #475569; font-size: 12px; }
-    .admin-toolbar { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
-    @media (min-width: 640px) {
-      .admin-toolbar { grid-template-columns: 1fr auto; align-items: end; }
+
+    select, input[type="file"], input[type="password"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--bg-card-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
     }
-    .btn-refresh { width: auto; margin-top: 0; padding: 10px 14px; background: #e2e8f0; color: #0f172a; }
-    .queue-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .queue-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
-    .queue-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; flex-wrap: wrap; }
-    .status-badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #0f172a; }
-    .queue-sub { margin: 6px 0 0; font-size: 12px; color: #475569; }
-    .queue-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .btn-sm { flex: 1; min-width: 96px; margin-top: 0; padding: 8px 10px; font-size: 12px; border-radius: 9px; }
-    .btn-call { background: #16a34a; color: #ffffff; }
-    .btn-skip { background: #f59e0b; color: #0f172a; }
-    .btn-done { background: #0f172a; color: #ffffff; }
-    .meme-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
-    .meme-img { width: 100%; max-height: 280px; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; background: #0f172a; }
-    .meme-caption { margin: 8px 0 2px; font-size: 13px; color: #475569; font-weight: 600; }
-    .empty-text { font-size: 13px; color: #64748b; margin: 0; }
-    .hidden { display: none; }
+
+    .loc-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090d16;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-ghost {
+      margin-top: 10px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-blue {
+      margin-top: 10px;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .ticket-card {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+    }
+
+    .ticket-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .ticket-greet {
+      margin: 10px 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #fef3c7;
+    }
+
+    .ticket-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .meme-stage {
+      border-radius: 16px;
+      background: var(--bg-card-soft);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      padding: 12px;
+      text-align: center;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .meme-stage img {
+      max-width: 100%;
+      max-height: 270px;
+      border-radius: 12px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .meme-placeholder {
+      padding: 20px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .meme-placeholder strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .meme-cap {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .admin-column-desktop {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .admin-column-desktop {
+        display: block;
+      }
+    }
+
+    .mobile-admin-notice {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-admin-notice {
+        display: none;
+      }
+    }
+
+    .pin-box {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+    }
+
+    .pin-box p {
+      margin: 6px 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pin-row input { flex: 1; }
+    .pin-row button { width: auto; margin-top: 0; padding: 11px 18px; }
+
+    .admin-duty-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      margin-bottom: 14px;
+    }
+
+    .admin-duty-banner small {
+      display: block;
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .admin-duty-banner strong {
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .btn-refresh {
+      width: auto;
+      padding: 10px 15px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .queue-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .queue-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+    }
+
+    .queue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .queue-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .pill-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--accent-2);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .queue-meta {
+      margin: 7px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .queue-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      flex: 1;
+      min-width: 100px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .b-call { background: #16a34a; color: #ffffff; }
+    .b-skip { background: #eab308; color: #090d16; }
+    .b-done { background: #3b82f6; color: #ffffff; }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      border-radius: 16px;
+      background: rgba(24, 33, 52, 0.55);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <header class="hero-card">
-      <div>
-        <span class="pill">DEPOT CEMPAKA PUTIH</span>
-        <h1>Antrean Jagoan</h1>
-        <p>Ambil nomor antrean, cek sapaan rank, dan pantau giliran panggilan di layar admin.</p>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="logo-box" title="Logo Jago Coffee">
+          <img id="brandLogoImg" class="hidden" alt="Logo Jago Coffee" />
+          <div id="brandLogoFallback" class="logo-fallback">JAGO<br/>COFFEE</div>
+        </div>
+        <div>
+          <div class="badge-depot">⚡ Depot Cempaka Putih</div>
+          <h1>Antrean <span>Jagoan</span></h1>
+          <p>Ambil antrean di sekitar depot, meme muncul setelah dapat nomor, dan panel admin khusus laptop ber-PIN.</p>
+          <div class="logo-actions">
+            <button id="uploadLogoBtn" class="btn-logo-sm primary" type="button">Upload Logo Jago Coffee</button>
+            <button id="resetLogoBtn" class="btn-logo-sm" type="button">Reset Logo</button>
+            <input id="logoFileInput" class="hidden" type="file" accept="image/*" />
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-chip">
+          <small>Antrean Hari Ini</small>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-chip">
+          <small>Sedang Dipanggil</small>
+          <strong id="statCalling">-</strong>
+        </div>
       </div>
     </header>
 
-    <main class="grid-utama">
-      <div>
-        <section class="panel">
-          <h2>1. Ambil Nomor Antrean</h2>
+    <main class="grid-layout">
+      <div class="left-stack">
+        <section class="card">
+          <div class="card-header">
+            <h2>Ambil Nomor Antrean</h2>
+            <span class="step-tag">AREA DEPOT</span>
+          </div>
+
           <label for="jagoanSelect">Nama Jagoan</label>
-          <select id="jagoanSelect"><option value="">-- Memuat data jagoan... --</option></select>
+          <select id="jagoanSelect"><option value="">-- Memuat jagoan... --</option></select>
 
           <label for="shiftSelect">Shift</label>
           <select id="shiftSelect"><option value="">-- Memuat shift... --</option></select>
 
-          <button id="ambilBtn" class="btn btn-primary" type="button">Ambil Nomor Antrean</button>
+          <div id="locNote" class="loc-note">📍 Ambil nomor hanya bisa dilakukan saat berada dalam radius sekitar depot.</div>
 
-          <div id="ticketBox" class="ticket-box hidden">
+          <button id="ambilBtn" class="btn btn-gold" type="button">Ambil Nomor Antrean</button>
+
+          <div id="ticketBox" class="ticket-card hidden">
             <div class="ticket-top">
-              <span>NOMOR ANTREAN</span>
-              <strong id="ticketNumber">#01</strong>
+              <span>NOMOR GILIRAN KAMU</span>
+              <span id="ticketNumber" class="ticket-num">#01</span>
             </div>
-            <p id="ticketGreeting" class="ticket-greeting"></p>
-            <small id="ticketMeta" class="ticket-meta"></small>
+            <p id="ticketGreeting" class="ticket-greet"></p>
+            <small id="ticketMeta" class="ticket-sub"></small>
+            <button id="ambilLagiBtn" class="btn btn-ghost" type="button">Ambil Antrean Lain</button>
           </div>
         </section>
 
-        <section class="panel">
-          <h2>2. Meme Sambil Nunggu</h2>
-          <div class="meme-box">
-            <img id="memeImg" class="meme-img" src="" alt="Meme antrean" />
-            <p id="memeCaption" class="meme-caption"></p>
+        <section id="memeAfterTicketSection" class="card hidden">
+          <div class="card-header">
+            <h2>Meme Sambil Nunggu</h2>
+            <span class="step-tag">.JPG</span>
           </div>
-          <button id="memeBtn" class="btn btn-secondary" type="button">Ganti Meme</button>
 
-          <label for="memeUploadInput">Atau Upload Gambar Meme (.jpg)</label>
-          <input id="memeUploadInput" class="file-input" type="file" accept=".jpg,.jpeg,image/jpeg" />
+          <div class="meme-stage">
+            <img id="memeImg" class="hidden" alt="Meme Jagoan" />
+            <div id="memePlaceholder" class="meme-placeholder">
+              <strong>Belum ada gambar meme terpasang</strong>
+              Upload file <b>.jpg</b> di bawah ini atau klik <b>Ganti Meme</b> bila sudah ada gambar tersimpan.
+            </div>
+            <p id="memeCaption" class="meme-cap"></p>
+          </div>
+
+          <button id="memeBtn" class="btn btn-ghost" type="button">Ganti Meme</button>
+
+          <label for="memeUploadInput">Upload Gambar Meme (.jpg)</label>
+          <input id="memeUploadInput" type="file" accept=".jpg,.jpeg,image/jpeg" />
         </section>
       </div>
 
-      <section class="panel">
-        <h2>3. Daftar Antrean &amp; Panel Admin</h2>
-        <div class="admin-toolbar">
-          <div>
-            <label for="adminSelect">Admin Bertugas</label>
-            <select id="adminSelect"><option value="">-- Pilih Admin --</option></select>
+      <div>
+        <div class="mobile-admin-notice">
+          <b>Panel Admin Khusus Laptop:</b> Pengecekan antrean, panggilan, lewati, dan selesai CO hanya diakses melalui layar laptop dengan PIN admin.
+        </div>
+
+        <section class="card admin-column-desktop">
+          <div class="card-header">
+            <h2>Panel Admin &amp; Daftar Antrean</h2>
+            <span class="step-tag">LAPTOP + PIN</span>
           </div>
-          <button id="refreshBtn" class="btn btn-refresh" type="button">Muat Ulang</button>
-        </div>
-        <div id="queueList" class="queue-list">
-          <p class="empty-text">Belum ada antrean hari ini.</p>
-        </div>
-      </section>
+
+          <div id="adminLockBox" class="pin-box">
+            <strong>Kunci Akses Admin Laptop</strong>
+            <p>Masukkan PIN admin untuk membuka jadwal aktif dan mengelola antrean.</p>
+            <div class="pin-row">
+              <input id="adminPinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN admin" />
+              <button id="unlockAdminBtn" class="btn btn-blue" type="button">Buka Panel</button>
+            </div>
+          </div>
+
+          <div id="adminUnlockedBox" class="hidden">
+            <div class="admin-duty-banner">
+              <div>
+                <small id="adminSessionLabel">Admin Jadwal Aktif</small>
+                <strong id="adminActiveName">Memuat jadwal admin...</strong>
+              </div>
+              <button id="refreshBtn" class="btn btn-refresh" type="button">↻ Muat Ulang</button>
+            </div>
+
+            <div id="queueList" class="queue-stack">
+              <div class="empty-state">Belum ada antrean hari ini.</div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxMEDxdVqf6ApORrmMr1Eh9wU23rIWOIdM82nNn_Hjwze1ripA1QVSMD_gXf4sCkg/exec";
+    const ADMIN_PIN = "0112024";
+    const LOGO_STORAGE_KEY = "jago_coffee_logo_cempaka_putih";
 
-    let SAPAAN_RANK = {
-      "Master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
-      "Star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
-      "Reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
-      "Back Up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
+    const DEPOT_LAT = -6.1835;
+    const DEPOT_LNG = 106.8685;
+    const MAX_RADIUS_METERS = 300;
+
+    const SAPAAN_RANK = {
+      "master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
+      "star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
+      "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
+      "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
     };
 
-    let DAFTAR_MEME = [
-      { judul: "Meme #1", src: "memes/meme1.jpg", caption: "Sambil nunggu giliran" },
-      { judul: "Meme #2", src: "memes/meme2.jpg", caption: "Tetap santai, tetap gacor" },
-      { judul: "Meme #3", src: "memes/meme3.jpg", caption: "Giliran sebentar lagi" }
-    ];
-
-    let jagoanMap = {};
+    let DAFTAR_MEME = [];
     let idxMeme = 0;
+    let jagoanMap = {};
+    let activeAdminName = "Admin Bertugas";
+    let activeSessionName = "Jadwal Aktif";
+    let isAdminUnlocked = false;
 
+    const brandLogoImg = document.getElementById("brandLogoImg");
+    const brandLogoFallback = document.getElementById("brandLogoFallback");
+    const uploadLogoBtn = document.getElementById("uploadLogoBtn");
+    const resetLogoBtn = document.getElementById("resetLogoBtn");
+    const logoFileInput = document.getElementById("logoFileInput");
     const jagoanSelect = document.getElementById("jagoanSelect");
     const shiftSelect = document.getElementById("shiftSelect");
-    const adminSelect = document.getElementById("adminSelect");
     const ambilBtn = document.getElementById("ambilBtn");
+    const ambilLagiBtn = document.getElementById("ambilLagiBtn");
     const refreshBtn = document.getElementById("refreshBtn");
+    const locNote = document.getElementById("locNote");
     const ticketBox = document.getElementById("ticketBox");
     const ticketNumber = document.getElementById("ticketNumber");
     const ticketGreeting = document.getElementById("ticketGreeting");
     const ticketMeta = document.getElementById("ticketMeta");
+    const memeAfterTicketSection = document.getElementById("memeAfterTicketSection");
+    const adminLockBox = document.getElementById("adminLockBox");
+    const adminUnlockedBox = document.getElementById("adminUnlockedBox");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const unlockAdminBtn = document.getElementById("unlockAdminBtn");
     const queueList = document.getElementById("queueList");
+    const statTotal = document.getElementById("statTotal");
+    const statCalling = document.getElementById("statCalling");
+    const adminSessionLabel = document.getElementById("adminSessionLabel");
+    const adminActiveName = document.getElementById("adminActiveName");
     const memeImg = document.getElementById("memeImg");
+    const memePlaceholder = document.getElementById("memePlaceholder");
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
     const memeUploadInput = document.getElementById("memeUploadInput");
+
+    function renderBrandLogo(dataUrl) {
+      if (dataUrl) {
+        brandLogoImg.src = dataUrl;
+        brandLogoImg.classList.remove("hidden");
+        brandLogoFallback.classList.add("hidden");
+      } else {
+        brandLogoImg.src = "";
+        brandLogoImg.classList.add("hidden");
+        brandLogoFallback.classList.remove("hidden");
+      }
+    }
+
+    function initBrandLogo() {
+      try {
+        const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+        renderBrandLogo(savedLogo || "");
+      } catch (e) {
+        renderBrandLogo("");
+      }
+    }
+
+    uploadLogoBtn.addEventListener("click", () => logoFileInput.click());
+
+    logoFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        renderBrandLogo(result);
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, result);
+        } catch (err) {
+          alert("Logo terpasang, tetapi ukuran file terlalu besar untuk disimpan permanen di browser.");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetLogoBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(LOGO_STORAGE_KEY);
+      } catch (e) {}
+      logoFileInput.value = "";
+      renderBrandLogo("");
+    });
+
+    function getSapaanByRank(rank) {
+      const key = String(rank || "").trim().toLowerCase();
+      if (SAPAAN_RANK[key]) return SAPAAN_RANK[key];
+      for (const k of Object.keys(SAPAAN_RANK)) {
+        if (key.includes(k)) return SAPAAN_RANK[k];
+      }
+      return "Semangat ngejer target hari ini, Jagoan!";
+    }
+
+    function detectAdminFromData(data) {
+      const jamSekarang = new Date().getHours();
+      const sesiDefault = jamSekarang < 13 ? "Admin Pagi" : "Admin Shift Berikutnya";
+
+      if (data.activeAdmin) {
+        return {
+          session: data.activeSession || sesiDefault,
+          admin: data.activeAdmin
+        };
+      }
+
+      if (Array.isArray(data.schedules) && data.schedules.length) {
+        const today = new Date().toLocaleDateString("id-ID", { weekday: "long" }).toLowerCase();
+        const matchedToday = data.schedules.find(s => {
+          const hariMatch = !s.hari || String(s.hari).toLowerCase().includes(today) || String(s.hari).toLowerCase().includes("semua");
+          const jamMulai = Number(s.jamMulai ?? 0);
+          const jamSelesai = Number(s.jamSelesai ?? 24);
+          return hariMatch && jamSekarang >= jamMulai && jamSekarang < jamSelesai;
+        });
+        if (matchedToday && matchedToday.admin) {
+          return {
+            session: matchedToday.sesi || sesiDefault,
+            admin: matchedToday.admin
+          };
+        }
+      }
+
+      if (Array.isArray(data.admins) && data.admins.length) {
+        const idx = jamSekarang < 13 ? 0 : Math.min(1, data.admins.length - 1);
+        return {
+          session: sesiDefault,
+          admin: data.admins[idx]
+        };
+      }
+
+      return { session: sesiDefault, admin: "Admin Bertugas" };
+    }
+
+    function arrangeQueueSkipToEnd(items) {
+      const normal = [];
+      const skippedToEnd = [];
+      for (const item of (items || [])) {
+        const st = String(item.status || "").toLowerCase();
+        if (st.includes("lewat") || st.includes("skip")) {
+          skippedToEnd.push(item);
+        } else {
+          normal.push(item);
+        }
+      }
+      return [...normal, ...skippedToEnd];
+    }
+
+    function hitungJarakMeter(lat1, lng1, lat2, lng2) {
+      const toRad = deg => (deg * Math.PI) / 180;
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function cekLokasiDepot() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject(new Error("Browser tidak mendukung fitur lokasi."));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            const jarak = hitungJarakMeter(
+              pos.coords.latitude,
+              pos.coords.longitude,
+              DEPOT_LAT,
+              DEPOT_LNG
+            );
+            resolve(jarak);
+          },
+          err => {
+            if (err.code === 1) {
+              reject(new Error("Izin lokasi ditolak. Aktifkan izin lokasi browser agar bisa ambil antrean."));
+            } else {
+              reject(new Error("Lokasi belum terdeteksi. Coba aktifkan GPS/Lokasi lalu ulangi."));
+            }
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        );
+      });
+    }
+
+    function tryUnlockAdmin() {
+      if (window.innerWidth < 900) {
+        alert("Panel admin hanya tersedia melalui layar laptop.");
+        return;
+      }
+      const pin = String(adminPinInput.value || "").trim();
+      if (pin !== ADMIN_PIN) {
+        alert("PIN admin salah.");
+        return;
+      }
+      isAdminUnlocked = true;
+      adminLockBox.classList.add("hidden");
+      adminUnlockedBox.classList.remove("hidden");
+      adminPinInput.value = "";
+      loadBootstrap();
+    }
+
+    unlockAdminBtn.addEventListener("click", tryUnlockAdmin);
+    adminPinInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") tryUnlockAdmin();
+    });
 
     async function loadBootstrap() {
       const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
@@ -155,8 +855,15 @@
         return;
       }
 
-      const { jagoanList = [], shifts = [], admins = [], sapaanRank, memeList, queueToday = [] } = json.data;
-      if (sapaanRank && typeof sapaanRank === "object") SAPAAN_RANK = { ...SAPAAN_RANK, ...sapaanRank };
+      const data = json.data || {};
+      const { jagoanList = [], shifts = [], memeList, queueToday = [] } = data;
+
+      const dutyInfo = detectAdminFromData(data);
+      activeSessionName = dutyInfo.session;
+      activeAdminName = dutyInfo.admin;
+      adminSessionLabel.textContent = `Jadwal Aktif • ${activeSessionName}`;
+      adminActiveName.textContent = activeAdminName;
+
       if (Array.isArray(memeList) && memeList.length) {
         DAFTAR_MEME = memeList;
         idxMeme = 0;
@@ -172,11 +879,10 @@
       shiftSelect.innerHTML = `<option value="">-- Pilih Shift --</option>` +
         shifts.map(sh => `<option value="${escapeHtml(sh)}">${escapeHtml(sh)}</option>`).join("");
 
-      adminSelect.innerHTML = `<option value="">-- Pilih Admin --</option>` +
-        admins.map(adm => `<option value="${escapeHtml(adm)}">${escapeHtml(adm)}</option>`).join("");
-
       tampilkanMeme();
-      renderQueue(queueToday);
+      if (isAdminUnlocked) {
+        renderQueue(queueToday);
+      }
     }
 
     async function postAction(payload) {
@@ -194,12 +900,25 @@
         return;
       }
 
-      const rank = jagoanMap[namaJagoan] || "Reguler";
       ambilBtn.disabled = true;
-      ambilBtn.textContent = "Memproses...";
+      ambilBtn.textContent = "Mengecek jarak ke depot...";
+      locNote.textContent = "📍 Sedang memeriksa posisi kamu terhadap titik depot...";
 
       try {
-        const json = await postAction({ action: "takeTicket", namaJagoan, rank, shift });
+        const jarakMeter = await cekLokasiDepot();
+        const jarakBulat = Math.round(jarakMeter);
+
+        if (jarakMeter > MAX_RADIUS_METERS) {
+          locNote.textContent = `⚠️ Jarak kamu ${jarakBulat} m dari depot (maksimal ${MAX_RADIUS_METERS} m). Ambil antrean hanya bisa di sekitar depot.`;
+          alert(`Ambil antrean gagal: jarak kamu ${jarakBulat} meter dari depot, sedangkan batasnya ${MAX_RADIUS_METERS} meter.`);
+          return;
+        }
+
+        locNote.textContent = `✅ Terverifikasi di sekitar depot (jarak ±${jarakBulat} m / batas ${MAX_RADIUS_METERS} m).`;
+        ambilBtn.textContent = "Memproses antrean...";
+
+        const rank = jagoanMap[namaJagoan] || "Reguler";
+        const json = await postAction({ action: "takeTicket", namaJagoan, rank, shift, jarakMeter: jarakBulat });
         if (!json.ok) {
           alert("Gagal ambil nomor: " + json.error);
           return;
@@ -207,36 +926,58 @@
 
         const { nomorAntrean, waktuMasuk, queueToday } = json.data;
         ticketNumber.textContent = nomorAntrean;
-        ticketGreeting.textContent = SAPAAN_RANK[rank] || "Selamat datang dan semangat pagi!";
-        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Masuk: ${waktuMasuk}`;
+        ticketGreeting.textContent = getSapaanByRank(rank);
+        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Jarak: ±${jarakBulat} m • Masuk: ${waktuMasuk}`;
         ticketBox.classList.remove("hidden");
-        renderQueue(queueToday || []);
+        ambilBtn.classList.add("hidden");
+
+        memeAfterTicketSection.classList.remove("hidden");
+        tampilkanMeme();
+        memeAfterTicketSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        if (isAdminUnlocked) {
+          renderQueue(queueToday || []);
+        }
+      } catch (err) {
+        locNote.textContent = `⚠️ ${err.message}`;
+        alert(err.message);
       } finally {
         ambilBtn.disabled = false;
         ambilBtn.textContent = "Ambil Nomor Antrean";
       }
     });
 
+    ambilLagiBtn.addEventListener("click", () => {
+      ticketBox.classList.add("hidden");
+      ambilBtn.classList.remove("hidden");
+      memeAfterTicketSection.classList.add("hidden");
+    });
+
     function renderQueue(items) {
-      if (!items.length) {
-        queueList.innerHTML = `<p class="empty-text">Belum ada antrean hari ini.</p>`;
+      const ordered = arrangeQueueSkipToEnd(items);
+      statTotal.textContent = String(ordered.length);
+      const calledItem = ordered.find(i => String(i.status || "").toLowerCase().includes("panggil"));
+      statCalling.textContent = calledItem ? `${calledItem.nomorAntrean} (${calledItem.namaJagoan})` : "-";
+
+      if (!ordered.length) {
+        queueList.innerHTML = `<div class="empty-state">Belum ada antrean hari ini.</div>`;
         return;
       }
 
-      queueList.innerHTML = items.map(item => {
-        const infoAdmin = item.adminPemanggil ? ` • Dipanggil: ${escapeHtml(item.adminPemanggil)} (${escapeHtml(item.waktuDipanggil)})` : "";
-        const infoCatatan = item.catatan ? ` • Catatan: ${escapeHtml(item.catatan)}` : "";
+      queueList.innerHTML = ordered.map(item => {
+        const infoAdmin = item.adminPemanggil ? ` • Dipanggil: <b>${escapeHtml(item.adminPemanggil)}</b> (${escapeHtml(item.waktuDipanggil)})` : "";
+        const infoCatatan = item.catatan ? ` • Catatan: <b>${escapeHtml(item.catatan)}</b>` : "";
         return `
-          <div class="queue-item">
-            <div class="queue-head">
-              <span>${escapeHtml(item.nomorAntrean)} — ${escapeHtml(item.namaJagoan)}</span>
-              <span class="status-badge">${escapeHtml(item.status)}</span>
+          <div class="queue-card">
+            <div class="queue-top">
+              <span class="queue-title">${escapeHtml(item.nomorAntrean)} — ${escapeHtml(item.namaJagoan)}</span>
+              <span class="pill-status">${escapeHtml(item.status)}</span>
             </div>
-            <p class="queue-sub">${escapeHtml(item.rank)} • Shift: ${escapeHtml(item.shift)} • Masuk: ${escapeHtml(item.waktuMasuk)}${infoAdmin}${infoCatatan}</p>
-            <div class="queue-actions">
-              <button class="btn btn-sm btn-call" type="button" onclick="onCall(${item.rowIndex})">Panggil</button>
-              <button class="btn btn-sm btn-skip" type="button" onclick="onSkip(${item.rowIndex})">Lewati</button>
-              <button class="btn btn-sm btn-done" type="button" onclick="onComplete(${item.rowIndex})">Selesai CO</button>
+            <p class="queue-meta">${escapeHtml(item.rank)} • Shift: ${escapeHtml(item.shift)} • Masuk: ${escapeHtml(item.waktuMasuk)}${infoAdmin}${infoCatatan}</p>
+            <div class="queue-btns">
+              <button class="btn-mini b-call" type="button" onclick="onCall(${item.rowIndex})">Panggil</button>
+              <button class="btn-mini b-skip" type="button" onclick="onSkip(${item.rowIndex})">Lewati (Ke Akhir)</button>
+              <button class="btn-mini b-done" type="button" onclick="onComplete(${item.rowIndex})">Selesai CO</button>
             </div>
           </div>
         `;
@@ -244,12 +985,8 @@
     }
 
     window.onCall = async function(rowIndex) {
-      const adminName = adminSelect.value;
-      if (!adminName) {
-        alert("Pilih nama admin bertugas dulu sebelum klik Panggil.");
-        return;
-      }
-      const json = await postAction({ action: "callTicket", rowIndex, adminName });
+      if (!isAdminUnlocked) return;
+      const json = await postAction({ action: "callTicket", rowIndex, adminName: activeAdminName });
       if (!json.ok) {
         alert("Gagal memanggil: " + json.error);
         return;
@@ -258,9 +995,10 @@
     };
 
     window.onSkip = async function(rowIndex) {
-      const catatan = prompt("Alasan dilewati (misalnya: es batu habis / belum siap):", "Es batu habis");
+      if (!isAdminUnlocked) return;
+      const catatan = prompt("Alasan dilewati (antrean otomatis pindah ke paling akhir):", "Dipanggil tapi belum muncul");
       if (catatan === null) return;
-      const json = await postAction({ action: "skipTicket", rowIndex, catatan });
+      const json = await postAction({ action: "skipTicket", rowIndex, catatan, moveToEnd: true });
       if (!json.ok) {
         alert("Gagal melewati antrean: " + json.error);
         return;
@@ -269,6 +1007,7 @@
     };
 
     window.onComplete = async function(rowIndex) {
+      if (!isAdminUnlocked) return;
       const json = await postAction({ action: "completeTicket", rowIndex });
       if (!json.ok) {
         alert("Gagal memperbarui status: " + json.error);
@@ -278,14 +1017,30 @@
     };
 
     function tampilkanMeme() {
-      if (!DAFTAR_MEME.length) return;
+      if (!DAFTAR_MEME.length) {
+        memeImg.classList.add("hidden");
+        memePlaceholder.classList.remove("hidden");
+        memeCaption.textContent = "";
+        return;
+      }
       const item = DAFTAR_MEME[idxMeme];
+      memeImg.onload = () => {
+        memeImg.classList.remove("hidden");
+        memePlaceholder.classList.add("hidden");
+      };
+      memeImg.onerror = () => {
+        memeImg.classList.add("hidden");
+        memePlaceholder.classList.remove("hidden");
+      };
       memeImg.src = item.src;
       memeCaption.textContent = item.caption || item.judul || "";
     }
 
     memeBtn.addEventListener("click", () => {
-      if (!DAFTAR_MEME.length) return;
+      if (!DAFTAR_MEME.length) {
+        alert("Upload gambar meme .jpg dulu ya.");
+        return;
+      }
       idxMeme = (idxMeme + 1) % DAFTAR_MEME.length;
       tampilkanMeme();
     });
@@ -310,7 +1065,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    tampilkanMeme();
+    initBrandLogo();
     loadBootstrap();
   </script>
 </body>
