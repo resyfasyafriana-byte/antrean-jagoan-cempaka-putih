@@ -213,7 +213,7 @@
 
     label:first-of-type { margin-top: 0; }
 
-    select, input[type="file"], input[type="password"] {
+    select, input[type="text"], input[type="file"], input[type="password"] {
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
@@ -222,6 +222,23 @@
       color: var(--white);
       font-size: 13.5px;
       outline: none;
+    }
+
+    input[type="text"]::placeholder, input[type="password"]::placeholder {
+      color: #a1a1aa;
+    }
+
+    .custom-issue-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .custom-issue-box label {
+      margin-top: 0;
+      color: var(--red-bright);
     }
 
     .footer-rule-note {
@@ -326,24 +343,26 @@
       border: 1px solid var(--border);
       font-size: 12px;
       color: var(--white);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .ticket-sub {
       font-size: 12px;
       color: var(--muted);
       display: block;
+      line-height: 1.45;
     }
 
     .alert-called-banner {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 12px;
       border-radius: 12px;
       background: var(--red-bright);
       color: var(--white);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
       text-align: center;
+      line-height: 1.45;
     }
 
     .meme-stage {
@@ -457,6 +476,58 @@
       padding: 10px 14px;
       background: var(--white);
       color: var(--bg-black);
+    }
+
+    .multi-admin-picker {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .multi-admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .multi-admin-header span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .admin-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .admin-check-pill input[type="checkbox"] {
+      accent-color: var(--red-bright);
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
     }
 
     .admin-tools-grid {
@@ -590,7 +661,7 @@
 
           <div class="jagoan-onshift-strip">
             <span>Admin On-Shift Saat Ini</span>
-            <strong id="jagoanOnShiftText">Memuat jadwal admin...</strong>
+            <strong id="jagoanOnShiftText">Menunggu admin on-shift dipilih...</strong>
           </div>
 
           <label for="jagoanSelect">Nama Jagoan</label>
@@ -604,8 +675,13 @@
             <option value="">-- Pilih Kendala --</option>
             <option value="Cart">Cart</option>
             <option value="Es Batu">Es Batu</option>
-            <option value="Lainnya (Inout Isu)">Lainnya (Inout Isu)</option>
+            <option value="Lainnya (Input Isu)">Lainnya (Input Isu)</option>
           </select>
+
+          <div id="customIssueBox" class="custom-issue-box hidden">
+            <label for="customIssueInput">Tulis Detail Isu Kendala</label>
+            <input id="customIssueInput" type="text" placeholder="Contoh: scan barcode bermasalah / item selisih..." />
+          </div>
 
           <div class="footer-rule-note">
             Ambil antrean hanya di depot dan tunggu sampai giliran mu.
@@ -621,9 +697,9 @@
             </div>
             <p id="ticketGreeting" class="ticket-greet"></p>
             <div id="ticketAfterInfo" class="after-line-box">Giliran maju setelah: -</div>
-            <div id="ticketAdminInfo" class="ticket-admin-info">Admin bertugas: Memuat...</div>
+            <div id="ticketAdminInfo" class="ticket-admin-info">Admin on-shift: Belum diatur</div>
             <div id="calledAlertBox" class="alert-called-banner hidden">
-              🔔 GILIRAN KAMU SUDAH DIPANGGIL ADMIN! SEGERA MERAPAT!
+              🔔 GILIRAN KAMU SUDAH DIPANGGIL!
             </div>
             <small id="ticketMeta" class="ticket-sub"></small>
             <button id="ambilLagiBtn" class="btn btn-dark" type="button">Ambil Antrean Lain</button>
@@ -674,14 +750,26 @@
               <div class="onshift-top">
                 <div>
                   <small>Admin On-Shift Saat Ini</small>
-                  <strong id="onShiftListText">Memuat daftar admin on-shift...</strong>
+                  <strong id="onShiftListText">Belum ada admin on-shift dipilih</strong>
                 </div>
                 <button id="refreshBtn" class="btn btn-refresh" type="button">↻ Muat Ulang</button>
               </div>
 
+              <div class="multi-admin-picker">
+                <div class="multi-admin-header">
+                  <span>Pilih Admin Yang On-Shift (bisa lebih dari 1 dari MasterAdmin):</span>
+                  <button id="saveOnShiftBtn" class="btn-mini b-call" style="flex:0; min-width:auto; padding:6px 12px;" type="button">
+                    Terapkan ke Layar Jagoan
+                  </button>
+                </div>
+                <div id="masterAdminCheckboxes" class="admin-chips-wrap">
+                  <span style="font-size:12px; color:var(--muted);">Memuat daftar MasterAdmin...</span>
+                </div>
+              </div>
+
               <div class="admin-tools-grid">
                 <div>
-                  <label for="callerAdminSelect">Admin Yang Memanggil</label>
+                  <label for="callerAdminSelect">Admin Yang Memanggil (Pilih 1)</label>
                   <select id="callerAdminSelect"></select>
                 </div>
                 <div>
@@ -707,9 +795,10 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxMEDxdVqf6ApORrmMr1Eh9wU23rIWOIdM82nNn_Hjwze1ripA1QVSMD_gXf4sCkg/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyhA36a0S_yKDAUax3EEfyCtDVGbM13nrWgpuhjGxPp5Wxen18WviOadGtVSogzWD8/exec";
     const ADMIN_PIN = "0112024";
     const LOGO_STORAGE_KEY = "jago_coffee_logo_cempaka_putih";
+    const ONSHIFT_STORAGE_KEY = "jago_coffee_onshift_cempaka_putih";
 
     // Ganti ke koordinat asli Depot Cempaka Putih & radius maksimal (meter)
     const DEPOT_LAT = -6.1835;
@@ -726,12 +815,16 @@
     let DAFTAR_MEME = [];
     let idxMeme = 0;
     let jagoanMap = {};
+    let masterAdminList = [];
+    let selectedOnShiftAdmins = [];
+    let hasConfirmedOnShift = false;
     let isAdminUnlocked = false;
     let latestQueue = [];
-    let currentOnShiftAdmins = [];
     let activeTicketNumber = null;
     let hasAlertedCurrentTicket = false;
-    let pollTimer = null;
+    let lastJagoanOptionsSig = "";
+    let lastShiftOptionsSig = "";
+    let lastAdminCheckboxesSig = "";
 
     const brandLogoImg = document.getElementById("brandLogoImg");
     const brandLogoFallback = document.getElementById("brandLogoFallback");
@@ -743,9 +836,13 @@
     const callerAdminSelect = document.getElementById("callerAdminSelect");
     const onShiftListText = document.getElementById("onShiftListText");
     const jagoanOnShiftText = document.getElementById("jagoanOnShiftText");
+    const masterAdminCheckboxes = document.getElementById("masterAdminCheckboxes");
+    const saveOnShiftBtn = document.getElementById("saveOnShiftBtn");
     const jagoanSelect = document.getElementById("jagoanSelect");
     const shiftSelect = document.getElementById("shiftSelect");
     const kendalaSelect = document.getElementById("kendalaSelect");
+    const customIssueBox = document.getElementById("customIssueBox");
+    const customIssueInput = document.getElementById("customIssueInput");
     const ambilBtn = document.getElementById("ambilBtn");
     const ambilLagiBtn = document.getElementById("ambilLagiBtn");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -769,6 +866,16 @@
     const memePlaceholder = document.getElementById("memePlaceholder");
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
+
+    kendalaSelect.addEventListener("change", () => {
+      if (kendalaSelect.value === "Lainnya (Input Isu)") {
+        customIssueBox.classList.remove("hidden");
+        customIssueInput.focus();
+      } else {
+        customIssueBox.classList.add("hidden");
+        customIssueInput.value = "";
+      }
+    });
 
     function playCallAlert() {
       try {
@@ -873,26 +980,117 @@
       return `Giliran maju setelah: ${prev.nomorAntrean} — ${prev.namaJagoan} (${idx} antrean di depanmu)`;
     }
 
+    function getCheckedAdminsFromUI() {
+      const boxes = masterAdminCheckboxes.querySelectorAll('input[type="checkbox"]:checked');
+      return Array.from(boxes).map(b => String(b.value || "").trim()).filter(Boolean);
+    }
+
+    function applyOnShiftDisplay(list, confirmToJagoan) {
+      selectedOnShiftAdmins = list.slice();
+      if (confirmToJagoan) {
+        hasConfirmedOnShift = list.length > 0;
+        try {
+          localStorage.setItem(ONSHIFT_STORAGE_KEY, JSON.stringify({
+            confirmed: hasConfirmedOnShift,
+            admins: selectedOnShiftAdmins
+          }));
+        } catch (e) {}
+      }
+
+      if (selectedOnShiftAdmins.length) {
+        onShiftListText.textContent = selectedOnShiftAdmins.join(" • ");
+      } else {
+        onShiftListText.textContent = "Belum ada admin on-shift dipilih";
+      }
+
+      if (hasConfirmedOnShift && selectedOnShiftAdmins.length) {
+        jagoanOnShiftText.textContent = selectedOnShiftAdmins.join(", ");
+      } else {
+        jagoanOnShiftText.textContent = "Menunggu admin on-shift diklik & diterapkan...";
+      }
+
+      const prevCaller = callerAdminSelect.value;
+      const callerPool = selectedOnShiftAdmins.length ? selectedOnShiftAdmins : masterAdminList;
+      callerAdminSelect.innerHTML = callerPool.length
+        ? callerPool.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")
+        : `<option value="">-- Belum ada admin --</option>`;
+
+      if (prevCaller && callerPool.includes(prevCaller)) {
+        callerAdminSelect.value = prevCaller;
+      }
+
+      syncUserTicketStatus(latestQueue);
+    }
+
+    function renderMasterAdminCheckboxes(admins) {
+      const sig = JSON.stringify(admins);
+      if (sig === lastAdminCheckboxesSig) return;
+      lastAdminCheckboxesSig = sig;
+
+      if (!admins.length) {
+        masterAdminCheckboxes.innerHTML = `<span style="font-size:12px; color:var(--muted);">Tidak ada admin aktif di sheet MasterAdmin.</span>`;
+        return;
+      }
+
+      masterAdminCheckboxes.innerHTML = admins.map(name => {
+        const checked = selectedOnShiftAdmins.includes(name) ? "checked" : "";
+        return `
+          <label class="admin-check-pill">
+            <input type="checkbox" value="${escapeHtml(name)}" ${checked} />
+            <span>${escapeHtml(name)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    saveOnShiftBtn.addEventListener("click", () => {
+      const picked = getCheckedAdminsFromUI();
+      if (!picked.length) {
+        alert("Klik pilih minimal 1 nama admin on-shift dulu ya.");
+        return;
+      }
+      applyOnShiftDisplay(picked, true);
+    });
+
+    function setupAdminFromSheet(data) {
+      const rawList = Array.isArray(data.onShiftAdmins) && data.onShiftAdmins.length
+        ? data.onShiftAdmins
+        : (Array.isArray(data.admins) ? data.admins : []);
+
+      masterAdminList = rawList.map(x => String(x || "").trim()).filter(Boolean);
+
+      if (!hasConfirmedOnShift) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(ONSHIFT_STORAGE_KEY) || "null");
+          if (saved && saved.confirmed && Array.isArray(saved.admins)) {
+            const validSaved = saved.admins.filter(n => masterAdminList.includes(n));
+            if (validSaved.length) {
+              selectedOnShiftAdmins = validSaved;
+              hasConfirmedOnShift = true;
+            }
+          }
+        } catch (e) {}
+      } else {
+        selectedOnShiftAdmins = selectedOnShiftAdmins.filter(n => masterAdminList.includes(n));
+        if (!selectedOnShiftAdmins.length) hasConfirmedOnShift = false;
+      }
+
+      renderMasterAdminCheckboxes(masterAdminList);
+      applyOnShiftDisplay(selectedOnShiftAdmins, false);
+    }
+
     function syncUserTicketStatus(orderedItems) {
       if (!activeTicketNumber || ticketBox.classList.contains("hidden")) return;
       ticketAfterInfo.textContent = getAfterWhoText(orderedItems, activeTicketNumber);
 
-      const adminLabel = currentOnShiftAdmins.length
-        ? currentOnShiftAdmins.join(", ")
-        : "Belum ada admin aktif di MasterAdmin";
-
       const mine = orderedItems.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
-      const isCalled = mine && String(mine.status || "").toLowerCase().includes("panggil");
+      const statusStr = String((mine && mine.status) || "").toLowerCase();
+      const isCalled = mine && statusStr.includes("panggil");
+      const callerName = mine && String(mine.adminPemanggil || "").trim();
 
-      if (mine && mine.adminPemanggil) {
-        ticketAdminInfo.textContent = isCalled
-          ? `Dipanggil oleh admin: ${mine.adminPemanggil}`
-          : `Admin on-shift (MasterAdmin): ${adminLabel} • Admin terakhir: ${mine.adminPemanggil}`;
-      } else {
-        ticketAdminInfo.textContent = `Admin on-shift (MasterAdmin): ${adminLabel}`;
-      }
-
-      if (isCalled) {
+      if (isCalled && callerName) {
+        ticketAdminInfo.textContent = `Dipanggil oleh: ${callerName}`;
+        calledAlertBox.innerHTML = `🔔 GILIRAN KAMU (${escapeHtml(activeTicketNumber)}) SUDAH DIPANGGIL!<br/>SILAKAN DATANG KE ADMIN <u>${escapeHtml(callerName)}</u>`;
         calledAlertBox.classList.remove("hidden");
         if (!hasAlertedCurrentTicket) {
           hasAlertedCurrentTicket = true;
@@ -900,34 +1098,12 @@
         }
       } else {
         calledAlertBox.classList.add("hidden");
+        if (hasConfirmedOnShift && selectedOnShiftAdmins.length) {
+          ticketAdminInfo.textContent = `Admin on-shift saat ini: ${selectedOnShiftAdmins.join(", ")}`;
+        } else {
+          ticketAdminInfo.textContent = "Menunggu admin on-shift / panggilan admin";
+        }
       }
-    }
-
-    function setupOnShiftAdmins(data) {
-      let list = [];
-      if (Array.isArray(data.onShiftAdmins) && data.onShiftAdmins.length) {
-        list = data.onShiftAdmins.map(x => String(x || "").trim()).filter(Boolean);
-      } else if (Array.isArray(data.admins) && data.admins.length) {
-        list = data.admins.map(x => String(x || "").trim()).filter(Boolean);
-      } else if (data.activeAdmin) {
-        const raw = Array.isArray(data.activeAdmin) ? data.activeAdmin : [data.activeAdmin];
-        list = raw.map(x => String(x || "").trim()).filter(Boolean);
-      }
-
-      currentOnShiftAdmins = list;
-
-      if (!list.length) {
-        onShiftListText.textContent = "Belum ada admin aktif di MasterAdmin";
-        jagoanOnShiftText.textContent = "Belum ada admin aktif di MasterAdmin";
-        callerAdminSelect.innerHTML = `<option value="">-- Belum ada admin aktif --</option>`;
-        return;
-      }
-
-      onShiftListText.textContent = list.join(" • ");
-      jagoanOnShiftText.textContent = list.join(", ");
-      callerAdminSelect.innerHTML = list
-        .map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
-        .join("");
     }
 
     function hitungJarakMeter(lat1, lng1, lat2, lng2) {
@@ -992,41 +1168,58 @@
       if (e.key === "Enter") tryUnlockAdmin();
     });
 
+    function syncSelectPreserveValue(selectEl, optionsHtml, sig, placeholderText) {
+      const currentVal = selectEl.value;
+      selectEl.innerHTML = `<option value="">${placeholderText}</option>` + optionsHtml;
+      if (currentVal && Array.from(selectEl.options).some(o => o.value === currentVal)) {
+        selectEl.value = currentVal;
+      }
+      return sig;
+    }
+
     async function loadBootstrap() {
-      const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
-      const json = await res.json();
-      if (!json.ok) {
-        alert("Gagal memuat data: " + json.error);
-        return;
-      }
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
+        const json = await res.json();
+        if (!json.ok) {
+          return;
+        }
 
-      const data = json.data || {};
-      const { jagoanList = [], shifts = [], memeList, queueToday = [] } = data;
+        const data = json.data || {};
+        const { jagoanList = [], shifts = [], memeList, queueToday = [] } = data;
 
-      setupOnShiftAdmins(data);
+        setupAdminFromSheet(data);
 
-      if (Array.isArray(memeList) && memeList.length) {
-        DAFTAR_MEME = memeList;
-        idxMeme = 0;
-      }
+        if (Array.isArray(memeList) && memeList.length) {
+          DAFTAR_MEME = memeList;
+        }
 
-      jagoanMap = {};
-      jagoanSelect.innerHTML = `<option value="">-- Pilih Jagoan --</option>` +
-        jagoanList.map(item => {
-          jagoanMap[item.nama] = item.rank;
+        const nextMap = {};
+        const jagoanSig = JSON.stringify(jagoanList);
+        const jagoanHtml = jagoanList.map(item => {
+          nextMap[item.nama] = item.rank;
           return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.nama)} (${escapeHtml(item.rank)})</option>`;
         }).join("");
+        jagoanMap = nextMap;
 
-      shiftSelect.innerHTML = `<option value="">-- Pilih Shift --</option>` +
-        shifts.map(sh => `<option value="${escapeHtml(sh)}">${escapeHtml(sh)}</option>`).join("");
+        if (jagoanSig !== lastJagoanOptionsSig) {
+          lastJagoanOptionsSig = syncSelectPreserveValue(jagoanSelect, jagoanHtml, jagoanSig, "-- Pilih Jagoan --");
+        }
 
-      latestQueue = arrangeQueueSkipToEnd(queueToday);
-      updateTopStats(latestQueue);
-      syncUserTicketStatus(latestQueue);
-      tampilkanMeme();
-      if (isAdminUnlocked) {
-        renderQueue(latestQueue);
-      }
+        const shiftSig = JSON.stringify(shifts);
+        const shiftHtml = shifts.map(sh => `<option value="${escapeHtml(sh)}">${escapeHtml(sh)}</option>`).join("");
+        if (shiftSig !== lastShiftOptionsSig) {
+          lastShiftOptionsSig = syncSelectPreserveValue(shiftSelect, shiftHtml, shiftSig, "-- Pilih Shift --");
+        }
+
+        latestQueue = arrangeQueueSkipToEnd(queueToday);
+        updateTopStats(latestQueue);
+        syncUserTicketStatus(latestQueue);
+        tampilkanMeme();
+        if (isAdminUnlocked) {
+          renderQueue(latestQueue);
+        }
+      } catch (e) {}
     }
 
     function updateTopStats(ordered) {
@@ -1045,11 +1238,23 @@
     ambilBtn.addEventListener("click", async () => {
       const namaJagoan = jagoanSelect.value;
       const shift = shiftSelect.value;
-      const kendala = kendalaSelect.value;
-      if (!namaJagoan || !shift || !kendala) {
+      const kendalaBase = kendalaSelect.value;
+      const detailIsu = String(customIssueInput.value || "").trim();
+
+      if (!namaJagoan || !shift || !kendalaBase) {
         alert("Pilih nama jagoan, shift, dan kendala dulu ya.");
         return;
       }
+
+      if (kendalaBase === "Lainnya (Input Isu)" && !detailIsu) {
+        alert("Tuliskan detail isu kendala pada kolom yang muncul dulu ya.");
+        customIssueInput.focus();
+        return;
+      }
+
+      const kendalaFinal = kendalaBase === "Lainnya (Input Isu)"
+        ? `Lainnya (Input Isu): ${detailIsu}`
+        : kendalaBase;
 
       ambilBtn.disabled = true;
       ambilBtn.textContent = "Mengecek jarak ke depot...";
@@ -1069,7 +1274,15 @@
         ambilBtn.textContent = "Memproses antrean...";
 
         const rank = jagoanMap[namaJagoan] || "Reguler";
-        const json = await postAction({ action: "takeTicket", namaJagoan, rank, shift, kendala, jarakMeter: jarakBulat });
+        const json = await postAction({
+          action: "takeTicket",
+          namaJagoan,
+          rank,
+          shift,
+          kendala: kendalaFinal,
+          jarakMeter: jarakBulat
+        });
+
         if (!json.ok) {
           alert("Gagal ambil nomor: " + json.error);
           return;
@@ -1081,7 +1294,7 @@
 
         ticketNumber.textContent = nomorAntrean;
         ticketGreeting.textContent = getSapaanByRank(rank);
-        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendala} • Masuk: ${waktuMasuk}`;
+        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendalaFinal} • Masuk: ${waktuMasuk}`;
         ticketBox.classList.remove("hidden");
         ambilBtn.classList.add("hidden");
 
@@ -1152,7 +1365,7 @@
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
       if (!adminName) {
-        alert("Pilih nama admin yang sesuai dengan sheet MasterAdmin dulu.");
+        alert("Pilih dulu nama admin yang memanggil.");
         return;
       }
       const json = await postAction({ action: "callTicket", rowIndex, adminName });
@@ -1237,7 +1450,7 @@
 
     initBrandLogo();
     loadBootstrap();
-    pollTimer = setInterval(loadBootstrap, 15000);
+    setInterval(loadBootstrap, 15000);
   </script>
 </body>
 </html>
