@@ -397,6 +397,25 @@
       font-weight: 800;
     }
 
+    .skipped-banner {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      color: #fef3c7;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .skipped-banner strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
     .prep-reminder-box {
       margin-top: 8px;
       padding: 10px 12px;
@@ -438,7 +457,7 @@
       border-radius: 16px;
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.5);
-      animation: pulseCall 1.2s infinite;
+      animation: pulseCall 0.9s infinite;
     }
 
     .called-badge-big {
@@ -501,20 +520,32 @@
 
     .done-co-banner {
       margin-top: 10px;
-      padding: 14px;
-      border-radius: 12px;
+      padding: 18px 14px;
+      border-radius: 14px;
       background: var(--green-soft);
-      border: 1px solid var(--green);
+      border: 2px solid var(--green);
       color: #dcfce7;
-      font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.5;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.55;
       text-align: center;
+    }
+
+    .done-co-closing-quote {
+      display: block;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
     }
 
     @keyframes pulseCall {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.015); }
+      50% { transform: scale(1.02); }
     }
 
     .top10-list {
@@ -914,16 +945,16 @@
             <strong id="jagoanOnShiftText">Menunggu admin on-shift dipilih...</strong>
           </div>
 
-          <label for="jagoanInput">Nama Jagoan (Ketik atau Scroll Daftar)</label>
+          <label for="jagoanInput">Nama Jagoan (Wajib Terdaftar — Ketik atau Scroll Daftar)</label>
           <input
             id="jagoanInput"
             type="text"
             list="jagoanDatalist"
             autocomplete="off"
-            placeholder="Ketik nama atau klik/scroll daftar..."
+            placeholder="Ketik nama terdaftar atau pilih dari daftar..."
           />
           <datalist id="jagoanDatalist"></datalist>
-          <small class="field-hint">Bisa ketik huruf awalnya atau pilih langsung dari daftar nama yang muncul.</small>
+          <small class="field-hint">Hanya nama yang ada di daftar MasterJagoan yang bisa mengambil antrean.</small>
 
           <label for="shiftSelect">Shift</label>
           <select id="shiftSelect"><option value="">-- Memuat shift... --</option></select>
@@ -963,6 +994,10 @@
             </div>
             <p id="ticketGreeting" class="ticket-greet"></p>
             <div id="ticketAfterInfo" class="after-line-box">Giliran maju setelah: -</div>
+            <div id="skippedInfoBanner" class="skipped-banner hidden">
+              <strong>⏭️ Antrean Kamu Di-Skip ke Paling Akhir</strong>
+              <span id="skippedReasonText">Giliran kamu dipindahkan ke urutan paling akhir oleh admin. Tunggu hingga giliran baru kamu dipanggil.</span>
+            </div>
             <div id="prepReminderBox" class="prep-reminder-box hidden"></div>
             <div id="ticketAdminInfo" class="ticket-admin-info">Admin on-shift: Belum diatur</div>
             <small id="ticketMeta" class="ticket-sub"></small>
@@ -1026,6 +1061,10 @@
               Segera merapat ke meja/lokasi admin <b id="calledAdminInstructionName">-</b> untuk proses checkout.
             </div>
 
+            <button id="replayAlarmBtn" class="btn btn-red" type="button">
+              🔊 Bunyikan &amp; Getarkan Panggilan Lagi
+            </button>
+
             <button id="backToWaitingBtn" class="btn btn-dark" type="button">
               Kembali ke Waiting Room (TOP 10 / Meme)
             </button>
@@ -1033,7 +1072,8 @@
 
           <div id="doneCoBlock" class="hidden">
             <div class="done-co-banner">
-              ✅ Proses checkout nomor <span id="doneTicketNumber">-</span> sudah SELESAI CO. Terima kasih sudah tertib antre!
+              ✅ Proses checkout nomor <span id="doneTicketNumber">-</span> sudah SELESAI CO.
+              <span class="done-co-closing-quote">HITUNG YANG BENAR YA PASTIKAN APPS DAN FISIK SESUAI!</span>
             </div>
             <small id="doneTicketMeta" class="ticket-sub" style="margin-top:10px; text-align:center;"></small>
             <button id="ambilLagiBtn" class="btn btn-red" type="button">Ambil Antrean Baru</button>
@@ -1112,7 +1152,7 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwa6Wfa3t0w1hpatIRGp1_yyiCsQHBaYXrPAnn5UBOiMb2QJhMljaGyOycqBm1-FMM/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzcrfvcooYxw8dsttQfkc6acSD0Kod_PXoIAuNVuP_a1awfzGpyNCPsOW7_gn8ROaY/exec";
     const ADMIN_PIN = "0112024";
     const LOGO_STORAGE_KEY = "jago_coffee_logo_cempaka_putih";
     const ONSHIFT_STORAGE_KEY = "jago_coffee_onshift_cempaka_putih";
@@ -1133,6 +1173,7 @@
     let TOP10_LIST = [];
     let idxMeme = 0;
     let jagoanMap = {};
+    let validJagoanNameMap = {};
     let masterAdminList = [];
     let selectedOnShiftAdmins = [];
     let hasConfirmedOnShift = false;
@@ -1142,7 +1183,7 @@
     let activeTicketMetaText = "";
     let activeTicketRank = "Reguler";
     let userManualViewOnCalled = null;
-    let hasAlertedCurrentTicket = false;
+    let lastCallAlertKey = "";
     let hasNotifiedPrepWindow = false;
     let lastJagoanOptionsSig = "";
     let lastShiftOptionsSig = "";
@@ -1182,6 +1223,8 @@
     const ticketNumber = document.getElementById("ticketNumber");
     const ticketGreeting = document.getElementById("ticketGreeting");
     const ticketAfterInfo = document.getElementById("ticketAfterInfo");
+    const skippedInfoBanner = document.getElementById("skippedInfoBanner");
+    const skippedReasonText = document.getElementById("skippedReasonText");
     const prepReminderBox = document.getElementById("prepReminderBox");
     const ticketAdminInfo = document.getElementById("ticketAdminInfo");
     const ticketMeta = document.getElementById("ticketMeta");
@@ -1197,6 +1240,7 @@
     const calledTicketMeta = document.getElementById("calledTicketMeta");
     const calledAdminName = document.getElementById("calledAdminName");
     const calledAdminInstructionName = document.getElementById("calledAdminInstructionName");
+    const replayAlarmBtn = document.getElementById("replayAlarmBtn");
     const backToWaitingBtn = document.getElementById("backToWaitingBtn");
 
     const doneCoBlock = document.getElementById("doneCoBlock");
@@ -1217,7 +1261,29 @@
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
 
+    function requestSystemNotificationPermission() {
+      try {
+        if (typeof Notification !== "undefined" && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function showSystemCallNotification(nomor, adminName) {
+      try {
+        if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+          new Notification(`Panggilan Antrean ${nomor}`, {
+            body: `Silakan datang ke admin ${adminName} untuk checkout.`,
+            renotify: true,
+            tag: `jago-call-${nomor}`,
+            vibrate: [500, 150, 500, 150, 700, 150, 500]
+          });
+        }
+      } catch (e) {}
+    }
+
     tabTop10Btn.addEventListener("click", () => {
+      ensureAudioContext();
       tabTop10Btn.classList.add("active");
       tabMemeBtn.classList.remove("active");
       wrTop10Panel.classList.remove("hidden");
@@ -1226,6 +1292,7 @@
     });
 
     tabMemeBtn.addEventListener("click", () => {
+      ensureAudioContext();
       tabMemeBtn.classList.add("active");
       tabTop10Btn.classList.remove("active");
       wrMemePanel.classList.remove("hidden");
@@ -1234,13 +1301,21 @@
     });
 
     backToWaitingBtn.addEventListener("click", () => {
+      ensureAudioContext();
       userManualViewOnCalled = "waiting";
       renderJagoanPage("waiting");
     });
 
     goToCalledPageBtn.addEventListener("click", () => {
+      ensureAudioContext();
       userManualViewOnCalled = null;
+      playCallAlert();
       renderJagoanPage("called");
+    });
+
+    replayAlarmBtn.addEventListener("click", () => {
+      ensureAudioContext();
+      playCallAlert();
     });
 
     function renderJagoanPage(pageName) {
@@ -1276,6 +1351,11 @@
       return String(statusText || "").trim().toLowerCase().includes("panggil");
     }
 
+    function isSkippedStatus(statusText) {
+      const st = String(statusText || "").trim().toLowerCase();
+      return st.includes("lewat") || st.includes("skip");
+    }
+
     function ensureAudioContext() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1301,10 +1381,10 @@
         notes.forEach(n => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = n.type || "sine";
+          osc.type = n.type || "sawtooth";
           osc.frequency.setValueAtTime(n.freq, startAt + n.offset);
           gain.gain.setValueAtTime(0.0001, startAt + n.offset);
-          gain.gain.linearRampToValueAtTime(n.vol || 0.25, startAt + n.offset + 0.015);
+          gain.gain.linearRampToValueAtTime(n.vol || 0.35, startAt + n.offset + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0001, startAt + n.offset + n.dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -1329,21 +1409,25 @@
     }
 
     function playPrepBeep() {
-      triggerVibrate([160, 80, 160]);
+      triggerVibrate([200, 90, 200, 90, 200]);
       playToneSequence([
-        { freq: 660, offset: 0, dur: 0.14, type: "triangle", vol: 0.14 },
-        { freq: 880, offset: 0.17, dur: 0.16, type: "triangle", vol: 0.16 }
+        { freq: 660, offset: 0, dur: 0.16, type: "triangle", vol: 0.22 },
+        { freq: 880, offset: 0.19, dur: 0.18, type: "triangle", vol: 0.24 },
+        { freq: 1046.5, offset: 0.4, dur: 0.2, type: "triangle", vol: 0.25 }
       ]);
     }
 
     function playCallAlert() {
-      triggerVibrate([450, 150, 450, 150, 650, 150, 450]);
-      playToneSequence([
-        { freq: 880, offset: 0, dur: 0.22, type: "sawtooth", vol: 0.24 },
-        { freq: 1174.66, offset: 0.24, dur: 0.22, type: "sawtooth", vol: 0.24 },
-        { freq: 880, offset: 0.5, dur: 0.22, type: "sawtooth", vol: 0.24 },
-        { freq: 1318.51, offset: 0.74, dur: 0.36, type: "sawtooth", vol: 0.26 }
-      ]);
+      triggerVibrate([600, 140, 600, 140, 800, 140, 600, 140, 800]);
+
+      const seq = [];
+      for (let cycle = 0; cycle < 3; cycle++) {
+        const base = cycle * 0.86;
+        seq.push({ freq: 987.77, offset: base, dur: 0.22, type: "sawtooth", vol: 0.38 });
+        seq.push({ freq: 1318.51, offset: base + 0.23, dur: 0.22, type: "sawtooth", vol: 0.38 });
+        seq.push({ freq: 1567.98, offset: base + 0.46, dur: 0.26, type: "square", vol: 0.32 });
+      }
+      playToneSequence(seq);
     }
 
     function saveActiveTicketState() {
@@ -1407,18 +1491,27 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         const res = String(reader.result || "");
         renderBrandLogo(res);
         try { localStorage.setItem(LOGO_STORAGE_KEY, res); } catch (err) {}
+        try {
+          const resp = await postAction({ action: "uploadLogo", src: res });
+          if (resp && resp.ok && resp.data && resp.data.logoSrc) {
+            renderBrandLogo(resp.data.logoSrc);
+          }
+        } catch (err) {}
       };
       reader.readAsDataURL(file);
     });
 
-    resetLogoBtn.addEventListener("click", () => {
+    resetLogoBtn.addEventListener("click", async () => {
       try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
       logoFileInput.value = "";
       renderBrandLogo("");
+      try {
+        await postAction({ action: "uploadLogo", src: "" });
+      } catch (err) {}
     });
 
     function getSapaanByRank(rank) {
@@ -1456,8 +1549,8 @@
       const normal = [];
       const skippedToEnd = [];
       for (const item of (items || [])) {
-        const st = String(item.status || "").toLowerCase();
-        if (!isDoneCoStatus(st) && (st.includes("lewat") || st.includes("skip"))) {
+        const st = String(item.status || "");
+        if (!isDoneCoStatus(st) && isSkippedStatus(st)) {
           skippedToEnd.push(item);
         } else {
           normal.push(item);
@@ -1628,6 +1721,7 @@
         activeTicketNumber = null;
         activeTicketMetaText = "";
         userManualViewOnCalled = null;
+        lastCallAlertKey = "";
         saveActiveTicketState();
         renderJagoanPage("form");
         return;
@@ -1636,11 +1730,15 @@
       const rawStatus = String(mine.status || "").trim();
       const isDone = isDoneCoStatus(rawStatus);
       const isCalled = !isDone && isCallingStatus(rawStatus);
+      const isSkipped = !isDone && !isCalled && isSkippedStatus(rawStatus);
       const callerName = String(mine.adminPemanggil || "").trim() || "Admin";
+      const callTime = String(mine.waktuDipanggil || "").trim();
+      const catatanText = String(mine.catatan || "").trim();
       const progress = getQueueProgressInfo(orderedItems, activeTicketNumber);
 
       if (isDone) {
-        hasAlertedCurrentTicket = false;
+        lastCallAlertKey = "";
+        skippedInfoBanner.classList.add("hidden");
         prepReminderBox.classList.add("hidden");
         goToCalledPageBtn.classList.add("hidden");
         calledActiveBlock.classList.add("hidden");
@@ -1657,6 +1755,15 @@
       calledActiveBlock.classList.remove("hidden");
       ticketAfterInfo.textContent = progress.afterText;
 
+      if (isSkipped) {
+        skippedInfoBanner.classList.remove("hidden");
+        skippedReasonText.textContent = catatanText
+          ? `Dipindahkan ke antrean paling akhir (${catatanText}). Tunggu giliran baru kamu.`
+          : "Dipindahkan ke antrean paling akhir oleh admin. Tunggu giliran baru kamu.";
+      } else {
+        skippedInfoBanner.classList.add("hidden");
+      }
+
       if (isCalled) {
         prepReminderBox.classList.add("hidden");
         goToCalledPageBtn.classList.remove("hidden");
@@ -1667,10 +1774,12 @@
         calledAdminName.textContent = callerName;
         calledAdminInstructionName.textContent = callerName;
 
-        if (!hasAlertedCurrentTicket) {
-          hasAlertedCurrentTicket = true;
+        const currentCallKey = `${activeTicketNumber}|${callerName}|${callTime}`;
+        if (currentCallKey !== lastCallAlertKey) {
+          lastCallAlertKey = currentCallKey;
           userManualViewOnCalled = null;
           playCallAlert();
+          showSystemCallNotification(activeTicketNumber, callerName);
         }
 
         if (userManualViewOnCalled === "waiting") {
@@ -1679,7 +1788,7 @@
           renderJagoanPage("called");
         }
       } else {
-        hasAlertedCurrentTicket = false;
+        lastCallAlertKey = "";
         userManualViewOnCalled = null;
         goToCalledPageBtn.classList.add("hidden");
 
@@ -1798,7 +1907,12 @@
         }
 
         const data = json.data || {};
-        const { jagoanList = [], shifts = [], memeList, top10List = [], queueToday = [] } = data;
+        const { jagoanList = [], shifts = [], memeList, top10List = [], queueToday = [], logoSrc = "" } = data;
+
+        if (logoSrc) {
+          renderBrandLogo(logoSrc);
+          try { localStorage.setItem(LOGO_STORAGE_KEY, logoSrc); } catch (e) {}
+        }
 
         setupAdminFromSheet(data);
 
@@ -1819,11 +1933,18 @@
         }
 
         const nextMap = {};
+        const nextExactNameMap = {};
         const jagoanSig = JSON.stringify(jagoanList);
         jagoanList.forEach(item => {
-          nextMap[item.nama.toLowerCase()] = item.rank;
+          const key = String(item.nama || "").trim().toLowerCase();
+          const cleanName = String(item.nama || "").trim();
+          if (key) {
+            nextMap[key] = item.rank;
+            nextExactNameMap[key] = cleanName;
+          }
         });
         jagoanMap = nextMap;
+        validJagoanNameMap = nextExactNameMap;
 
         if (jagoanSig !== lastJagoanOptionsSig) {
           lastJagoanOptionsSig = syncJagoanDatalist(jagoanList, jagoanSig);
@@ -1871,17 +1992,27 @@
       }
 
       ensureAudioContext();
-      triggerVibrate(80);
+      requestSystemNotificationPermission();
+      triggerVibrate(120);
 
-      const namaJagoan = String(jagoanInput.value || "").trim();
+      const rawNama = String(jagoanInput.value || "").trim();
       const shift = shiftSelect.value;
       const kendalaBase = kendalaSelect.value;
       const detailIsu = String(customIssueInput.value || "").trim();
 
-      if (!namaJagoan || !shift) {
+      if (!rawNama || !shift) {
         alert("Isi nama jagoan dan pilih shift dulu ya.");
         return;
       }
+
+      const matchedName = validJagoanNameMap[rawNama.toLowerCase()];
+      if (!matchedName) {
+        alert("Nama jagoan tidak ditemukan di daftar MasterJagoan. Pilih atau ketik nama yang terdaftar saja ya.");
+        jagoanInput.focus();
+        return;
+      }
+
+      const namaJagoan = matchedName;
 
       if (kendalaBase === "Lainnya (Input Isu)" && !detailIsu) {
         alert("Tuliskan detail isu kendala pada kolom yang muncul dulu ya.");
@@ -1930,7 +2061,7 @@
         activeTicketRank = rank;
         activeTicketMetaText = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendalaFinal} • Masuk: ${waktuMasuk}`;
         userManualViewOnCalled = null;
-        hasAlertedCurrentTicket = false;
+        lastCallAlertKey = "";
         hasNotifiedPrepWindow = false;
         saveActiveTicketState();
 
@@ -1963,7 +2094,7 @@
       activeTicketNumber = null;
       activeTicketMetaText = "";
       userManualViewOnCalled = null;
-      hasAlertedCurrentTicket = false;
+      lastCallAlertKey = "";
       hasNotifiedPrepWindow = false;
       saveActiveTicketState();
       jagoanInput.value = "";
@@ -1971,6 +2102,7 @@
       customIssueBox.classList.add("hidden");
       customIssueInput.value = "";
       prepReminderBox.classList.add("hidden");
+      skippedInfoBanner.classList.add("hidden");
       renderJagoanPage("form");
     });
 
@@ -2103,6 +2235,7 @@
     }
 
     memeBtn.addEventListener("click", () => {
+      ensureAudioContext();
       if (!DAFTAR_MEME.length) {
         alert("Belum ada meme .jpg tersimpan.");
         return;
