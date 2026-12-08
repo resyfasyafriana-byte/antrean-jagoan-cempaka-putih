@@ -1162,12 +1162,14 @@
     const DEPOT_LNG = 106.856448;
     const MAX_RADIUS_METERS = 1500;
 
-    const SAPAAN_RANK = {
-      "master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
-      "star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
-      "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
-      "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
-    };
+   const SAPAAN_RANK = {
+  "eagle": "SELAMAT DATANG OUR EAGLE CEMPAKA TERJOSJISSSS!! selamat bekerjaa!",
+  "captain": "EH EH EH ADA CAPTAIN CEMPAKA DISINI!! Master? UDAH PASTI DONK!! Star? HIHU BANGET! selamat bekerjaa!",
+  "master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
+  "star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? HIHUUU!!",
+  "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
+  "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
+};
 
     let DAFTAR_MEME = [];
     let TOP10_LIST = [];
@@ -1515,13 +1517,15 @@
     });
 
     function getSapaanByRank(rank) {
-      const key = String(rank || "").trim().toLowerCase();
-      if (SAPAAN_RANK[key]) return SAPAAN_RANK[key];
-      for (const k of Object.keys(SAPAAN_RANK)) {
-        if (key.includes(k)) return SAPAAN_RANK[k];
-      }
-      return "Semangat ngejer target hari ini, Jagoan!";
-    }
+  const key = String(rank || "").trim().toLowerCase();
+  if (SAPAAN_RANK[key]) return SAPAAN_RANK[key];
+  if (key.includes("eagle")) return SAPAAN_RANK["eagle"];
+  if (key.includes("captain")) return SAPAAN_RANK["captain"];
+  for (const k of Object.keys(SAPAAN_RANK)) {
+    if (key.includes(k)) return SAPAAN_RANK[k];
+  }
+  return "Semangat ngejer target hari ini, Jagoan!";
+}
 
     function renderTop10(list) {
       const items = Array.isArray(list) ? list.slice(0, 10) : [];
