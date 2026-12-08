@@ -128,6 +128,11 @@
       min-width: 120px;
     }
 
+    .stat-chip.stat-done {
+      border-color: rgba(22, 163, 74, 0.55);
+      background: rgba(22, 163, 74, 0.12);
+    }
+
     .stat-chip small { display: block; font-size: 11px; color: var(--muted); }
     .stat-chip strong { font-size: 15px; font-weight: 800; color: var(--white); }
 
@@ -139,7 +144,7 @@
 
     @media (min-width: 900px) {
       .grid-layout {
-        grid-template-columns: 420px 1fr;
+        grid-template-columns: 440px 1fr;
         align-items: start;
       }
     }
@@ -169,6 +174,19 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--white);
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
 
     .tag-white {
@@ -216,6 +234,13 @@
     }
 
     label:first-of-type { margin-top: 0; }
+
+    .field-hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: #a1a1aa;
+    }
 
     select, input[type="text"], input[type="file"], input[type="password"] {
       width: 100%;
@@ -294,8 +319,42 @@
       border: 1px solid var(--border);
     }
 
+    /* Halaman 2: Waiting Room Tabs */
+    .wr-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .wr-tab-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wr-tab-btn.active {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+    }
+
+    .wr-subpanel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
     .ticket-card {
-      margin-top: 16px;
       padding: 16px;
       border-radius: 16px;
       background: linear-gradient(155deg, rgba(220, 38, 38, 0.2), rgba(18, 18, 22, 0.96));
@@ -351,20 +410,8 @@
       line-height: 1.45;
     }
 
-    .done-co-banner {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--green-soft);
-      border: 1px solid var(--green);
-      color: #dcfce7;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.45;
-    }
-
     .ticket-admin-info {
-      margin: 6px 0 8px;
+      margin: 8px 0;
       padding: 9px 12px;
       border-radius: 12px;
       background: var(--bg-soft);
@@ -381,16 +428,95 @@
       line-height: 1.45;
     }
 
-    .alert-called-banner {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
+    /* Halaman 3: Layar Dipanggil & Selesai CO */
+    .called-page-card {
+      border: 2px solid var(--red-bright);
+      background: linear-gradient(160deg, rgba(220, 38, 38, 0.25), #121216 55%);
+    }
+
+    .called-hero {
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: 16px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      animation: pulseCall 1.2s infinite;
+    }
+
+    .called-badge-big {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
       background: var(--red-bright);
       color: var(--white);
-      font-size: 13.5px;
+      font-size: 11px;
       font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .called-number-giant {
+      margin: 12px 0 6px;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .called-admin-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--bg-black);
       text-align: center;
-      line-height: 1.45;
+    }
+
+    .called-admin-box small {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #52525b;
+    }
+
+    .called-admin-box strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .called-instruction {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .done-co-banner {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      color: #dcfce7;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @keyframes pulseCall {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
     }
 
     .top10-list {
@@ -756,7 +882,7 @@
         <div>
           <div class="badge-red">Jago Coffee • Depot Cempaka Putih</div>
           <h1>Antrean <span>Jagoan</span></h1>
-          <p>Ambil antrean di area depot, cek urutan giliran, dan pantau panggilan langsung dari layar kamu.</p>
+          <p>Ambil antrean di area depot, tunggu di waiting room, lalu datang ke admin saat dipanggil.</p>
         </div>
       </div>
 
@@ -769,15 +895,20 @@
           <small>Sedang Dipanggil</small>
           <strong id="statCalling">-</strong>
         </div>
+        <div class="stat-chip stat-done">
+          <small>Jagoan Selesai CO</small>
+          <strong id="statDoneCo">0</strong>
+        </div>
       </div>
     </header>
 
     <main class="grid-layout">
       <div class="left-stack">
-        <section class="card">
+        <!-- HALAMAN 1: AMBIL ANTREAN -->
+        <section id="page1FormCard" class="card">
           <div class="card-header">
             <h2>Ambil Nomor Antrean</h2>
-            <span class="tag-red">AREA DEPOT</span>
+            <span class="step-pill">HALAMAN 1 / 3</span>
           </div>
 
           <div class="jagoan-onshift-strip">
@@ -785,15 +916,23 @@
             <strong id="jagoanOnShiftText">Menunggu admin on-shift dipilih...</strong>
           </div>
 
-          <label for="jagoanSelect">Nama Jagoan</label>
-          <select id="jagoanSelect"><option value="">-- Memuat jagoan... --</option></select>
+          <label for="jagoanInput">Nama Jagoan (Ketik atau Scroll Daftar)</label>
+          <input
+            id="jagoanInput"
+            type="text"
+            list="jagoanDatalist"
+            autocomplete="off"
+            placeholder="Ketik nama atau klik/scroll daftar..."
+          />
+          <datalist id="jagoanDatalist"></datalist>
+          <small class="field-hint">Bisa ketik huruf awalnya atau pilih langsung dari daftar nama yang muncul.</small>
 
           <label for="shiftSelect">Shift</label>
           <select id="shiftSelect"><option value="">-- Memuat shift... --</option></select>
 
-          <label for="kendalaSelect">Kendala</label>
+          <label for="kendalaSelect">Kendala (Opsional)</label>
           <select id="kendalaSelect">
-            <option value="">-- Pilih Kendala --</option>
+            <option value="">-- Tidak ada / Kosongkan --</option>
             <option value="Cart">Cart</option>
             <option value="Es Batu">Es Batu</option>
             <option value="Lainnya (Input Isu)">Lainnya (Input Isu)</option>
@@ -805,13 +944,21 @@
           </div>
 
           <div class="footer-rule-note">
-            Ambil antrean hanya di depot dan tunggu sampai giliran mu.
+            Ambil antrean hanya di depot dan tunggu sampai giliran mu. Jika belum maju, tunggu admin memproses antrean.
           </div>
           <div id="locNote" class="loc-sub">📍 Lokasi diperiksa otomatis saat klik ambil antrean.</div>
 
           <button id="ambilBtn" class="btn btn-red" type="button">Ambil Nomor Antrean</button>
+        </section>
 
-          <div id="ticketBox" class="ticket-card hidden">
+        <!-- HALAMAN 2: WAITING ROOM (TIKET + TAB TOP 10 & MEME) -->
+        <section id="page2WaitingCard" class="card hidden">
+          <div class="card-header">
+            <h2>Waiting Room</h2>
+            <span class="step-pill">HALAMAN 2 / 3</span>
+          </div>
+
+          <div class="ticket-card">
             <div class="ticket-top">
               <span>NOMOR GILIRAN KAMU</span>
               <span id="ticketNumber" class="ticket-num">#01</span>
@@ -820,46 +967,83 @@
             <div id="ticketAfterInfo" class="after-line-box">Giliran maju setelah: -</div>
             <div id="prepReminderBox" class="prep-reminder-box hidden"></div>
             <div id="ticketAdminInfo" class="ticket-admin-info">Admin on-shift: Belum diatur</div>
-            <div id="calledAlertBox" class="alert-called-banner hidden">
-              🔔 GILIRAN KAMU SUDAH DIPANGGIL!
-            </div>
-            <div id="doneCoBanner" class="done-co-banner hidden">
-              ✅ Proses checkout kamu sudah SELESAI CO. Terima kasih sudah tertib antre!
-            </div>
             <small id="ticketMeta" class="ticket-sub"></small>
-            <button id="ambilLagiBtn" class="btn btn-dark" type="button">Ambil Antrean Lain</button>
-          </div>
-        </section>
-
-        <section id="top10AfterTicketSection" class="card hidden">
-          <div class="card-header">
-            <h2>TOP 10 Kemarin</h2>
-            <span class="tag-red">WAITING ROOM</span>
-          </div>
-          <div id="top10List" class="top10-list">
-            <div class="empty-state">Belum ada data TOP 10 hari kemarin.</div>
-          </div>
-        </section>
-
-        <section id="memeAfterTicketSection" class="card hidden">
-          <div class="card-header">
-            <h2>Meme Sambil Nunggu</h2>
-            <span class="tag-white">.JPG</span>
+            <button id="goToCalledPageBtn" class="btn btn-red hidden" type="button">
+              🔔 Lihat Halaman Panggilan Admin
+            </button>
           </div>
 
-          <div class="meme-stage">
-            <img id="memeImg" class="hidden" alt="Meme Jagoan" />
-            <div id="memePlaceholder" class="meme-placeholder">
-              <strong>Belum ada meme .jpg</strong>
-              Tunggu sampai giliran mu—kalau ada meme .jpg tersedia, kamu bisa ganti gambarnya di sini.
+          <div class="wr-tabs">
+            <button id="tabTop10Btn" class="wr-tab-btn active" type="button">🏆 TOP 10 Kemarin</button>
+            <button id="tabMemeBtn" class="wr-tab-btn" type="button">😂 Meme Sambil Nunggu</button>
+          </div>
+
+          <div id="wrTop10Panel" class="wr-subpanel">
+            <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
+              <h2 style="font-size:14px;">TOP 10 Penjualan Kemarin</h2>
+              <span class="tag-red">KEMARIN</span>
             </div>
-            <p id="memeCaption" class="meme-cap"></p>
+            <div id="top10List" class="top10-list">
+              <div class="empty-state">Belum ada data TOP 10 hari kemarin.</div>
+            </div>
           </div>
 
-          <button id="memeBtn" class="btn btn-white" type="button">Ganti Meme</button>
+          <div id="wrMemePanel" class="wr-subpanel hidden">
+            <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
+              <h2 style="font-size:14px;">Meme Sambil Nunggu</h2>
+              <span class="tag-white">.JPG</span>
+            </div>
+            <div class="meme-stage">
+              <img id="memeImg" class="hidden" alt="Meme Jagoan" />
+              <div id="memePlaceholder" class="meme-placeholder">
+                <strong>Belum ada meme .jpg</strong>
+                Tunggu sampai giliran mu—kalau ada meme .jpg tersedia, kamu bisa ganti gambarnya di sini.
+              </div>
+              <p id="memeCaption" class="meme-cap"></p>
+            </div>
+            <button id="memeBtn" class="btn btn-white" type="button">Ganti Meme</button>
+          </div>
+        </section>
+
+        <!-- HALAMAN 3: DIPANGGIL ADMIN / SELESAI CO -->
+        <section id="page3CalledCard" class="card called-page-card hidden">
+          <div class="card-header">
+            <h2>Giliran Dipanggil</h2>
+            <span class="tag-red">HALAMAN 3 / 3</span>
+          </div>
+
+          <div id="calledActiveBlock">
+            <div class="called-hero">
+              <span class="called-badge-big">🔔 Giliran Kamu Dipanggil</span>
+              <div id="calledTicketNumber" class="called-number-giant">#01</div>
+              <small id="calledTicketMeta" class="ticket-sub"></small>
+            </div>
+
+            <div class="called-admin-box">
+              <small>Silakan Datang Ke Admin</small>
+              <strong id="calledAdminName">-</strong>
+            </div>
+
+            <div class="called-instruction">
+              Segera merapat ke meja/lokasi admin <b id="calledAdminInstructionName">-</b> untuk proses checkout.
+            </div>
+
+            <button id="backToWaitingBtn" class="btn btn-dark" type="button">
+              Kembali ke Waiting Room (TOP 10 / Meme)
+            </button>
+          </div>
+
+          <div id="doneCoBlock" class="hidden">
+            <div class="done-co-banner">
+              ✅ Proses checkout nomor <span id="doneTicketNumber">-</span> sudah SELESAI CO. Terima kasih sudah tertib antre!
+            </div>
+            <small id="doneTicketMeta" class="ticket-sub" style="margin-top:10px; text-align:center;"></small>
+            <button id="ambilLagiBtn" class="btn btn-red" type="button">Ambil Antrean Baru</button>
+          </div>
         </section>
       </div>
 
+      <!-- PANEL ADMIN (LAPTOP) -->
       <div>
         <div class="mobile-admin-notice">
           <b>Panel Admin Khusus Laptop:</b> Pengelolaan antrean dilakukan melalui layar laptop dengan PIN admin.
@@ -934,6 +1118,7 @@
     const ADMIN_PIN = "0112024";
     const LOGO_STORAGE_KEY = "jago_coffee_logo_cempaka_putih";
     const ONSHIFT_STORAGE_KEY = "jago_coffee_onshift_cempaka_putih";
+    const ACTIVE_TICKET_STORAGE_KEY = "jago_coffee_active_ticket_cempaka_putih";
 
     const DEPOT_LAT = -6.1865984;
     const DEPOT_LNG = 106.856448;
@@ -956,6 +1141,9 @@
     let isAdminUnlocked = false;
     let latestQueue = [];
     let activeTicketNumber = null;
+    let activeTicketMetaText = "";
+    let activeTicketRank = "Reguler";
+    let userManualViewOnCalled = null; // null = ikuti status otomatis, "waiting" = paksa lihat waiting room
     let hasAlertedCurrentTicket = false;
     let hasNotifiedPrepWindow = false;
     let lastJagoanOptionsSig = "";
@@ -963,6 +1151,7 @@
     let lastAdminCheckboxesSig = "";
     let lastMemeSig = "";
     let lastTop10Sig = "";
+    let sharedAudioCtx = null;
 
     const brandLogoImg = document.getElementById("brandLogoImg");
     const brandLogoFallback = document.getElementById("brandLogoFallback");
@@ -976,7 +1165,13 @@
     const jagoanOnShiftText = document.getElementById("jagoanOnShiftText");
     const masterAdminCheckboxes = document.getElementById("masterAdminCheckboxes");
     const saveOnShiftBtn = document.getElementById("saveOnShiftBtn");
-    const jagoanSelect = document.getElementById("jagoanSelect");
+
+    const page1FormCard = document.getElementById("page1FormCard");
+    const page2WaitingCard = document.getElementById("page2WaitingCard");
+    const page3CalledCard = document.getElementById("page3CalledCard");
+
+    const jagoanInput = document.getElementById("jagoanInput");
+    const jagoanDatalist = document.getElementById("jagoanDatalist");
     const shiftSelect = document.getElementById("shiftSelect");
     const kendalaSelect = document.getElementById("kendalaSelect");
     const customIssueBox = document.getElementById("customIssueBox");
@@ -985,18 +1180,32 @@
     const ambilLagiBtn = document.getElementById("ambilLagiBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const locNote = document.getElementById("locNote");
-    const ticketBox = document.getElementById("ticketBox");
+
     const ticketNumber = document.getElementById("ticketNumber");
     const ticketGreeting = document.getElementById("ticketGreeting");
     const ticketAfterInfo = document.getElementById("ticketAfterInfo");
     const prepReminderBox = document.getElementById("prepReminderBox");
-    const doneCoBanner = document.getElementById("doneCoBanner");
     const ticketAdminInfo = document.getElementById("ticketAdminInfo");
-    const calledAlertBox = document.getElementById("calledAlertBox");
     const ticketMeta = document.getElementById("ticketMeta");
-    const top10AfterTicketSection = document.getElementById("top10AfterTicketSection");
+    const goToCalledPageBtn = document.getElementById("goToCalledPageBtn");
+
+    const tabTop10Btn = document.getElementById("tabTop10Btn");
+    const tabMemeBtn = document.getElementById("tabMemeBtn");
+    const wrTop10Panel = document.getElementById("wrTop10Panel");
+    const wrMemePanel = document.getElementById("wrMemePanel");
+
+    const calledActiveBlock = document.getElementById("calledActiveBlock");
+    const calledTicketNumber = document.getElementById("calledTicketNumber");
+    const calledTicketMeta = document.getElementById("calledTicketMeta");
+    const calledAdminName = document.getElementById("calledAdminName");
+    const calledAdminInstructionName = document.getElementById("calledAdminInstructionName");
+    const backToWaitingBtn = document.getElementById("backToWaitingBtn");
+
+    const doneCoBlock = document.getElementById("doneCoBlock");
+    const doneTicketNumber = document.getElementById("doneTicketNumber");
+    const doneTicketMeta = document.getElementById("doneTicketMeta");
+
     const top10ListEl = document.getElementById("top10List");
-    const memeAfterTicketSection = document.getElementById("memeAfterTicketSection");
     const adminLockBox = document.getElementById("adminLockBox");
     const adminUnlockedBox = document.getElementById("adminUnlockedBox");
     const adminPinInput = document.getElementById("adminPinInput");
@@ -1004,10 +1213,51 @@
     const queueList = document.getElementById("queueList");
     const statTotal = document.getElementById("statTotal");
     const statCalling = document.getElementById("statCalling");
+    const statDoneCo = document.getElementById("statDoneCo");
     const memeImg = document.getElementById("memeImg");
     const memePlaceholder = document.getElementById("memePlaceholder");
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
+
+    tabTop10Btn.addEventListener("click", () => {
+      tabTop10Btn.classList.add("active");
+      tabMemeBtn.classList.remove("active");
+      wrTop10Panel.classList.remove("hidden");
+      wrMemePanel.classList.add("hidden");
+      renderTop10(TOP10_LIST);
+    });
+
+    tabMemeBtn.addEventListener("click", () => {
+      tabMemeBtn.classList.add("active");
+      tabTop10Btn.classList.remove("active");
+      wrMemePanel.classList.remove("hidden");
+      wrTop10Panel.classList.add("hidden");
+      tampilkanMeme();
+    });
+
+    backToWaitingBtn.addEventListener("click", () => {
+      userManualViewOnCalled = "waiting";
+      renderJagoanPage("waiting");
+    });
+
+    goToCalledPageBtn.addEventListener("click", () => {
+      userManualViewOnCalled = null;
+      renderJagoanPage("called");
+    });
+
+    function renderJagoanPage(pageName) {
+      page1FormCard.classList.add("hidden");
+      page2WaitingCard.classList.add("hidden");
+      page3CalledCard.classList.add("hidden");
+
+      if (pageName === "waiting") {
+        page2WaitingCard.classList.remove("hidden");
+      } else if (pageName === "called") {
+        page3CalledCard.classList.remove("hidden");
+      } else {
+        page1FormCard.classList.remove("hidden");
+      }
+    }
 
     kendalaSelect.addEventListener("change", () => {
       if (kendalaSelect.value === "Lainnya (Input Isu)") {
@@ -1028,51 +1278,109 @@
       return String(statusText || "").trim().toLowerCase().includes("panggil");
     }
 
-    function playPrepBeep() {
-      try {
-        if (navigator.vibrate) navigator.vibrate(140);
-      } catch (e) {}
-
+    function ensureAudioContext() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = 660;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime);
-        osc.stop(ctx.currentTime + 0.15);
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playToneSequence(notes) {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const playNow = () => {
+        const startAt = ctx.currentTime + 0.02;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = n.type || "sine";
+          osc.frequency.setValueAtTime(n.freq, startAt + n.offset);
+          gain.gain.setValueAtTime(0.0001, startAt + n.offset);
+          gain.gain.linearRampToValueAtTime(n.vol || 0.25, startAt + n.offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startAt + n.offset + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startAt + n.offset);
+          osc.stop(startAt + n.offset + n.dur + 0.02);
+        });
+      };
+
+      if (ctx.state === "suspended") {
+        ctx.resume().then(playNow).catch(playNow);
+      } else {
+        playNow();
+      }
+    }
+
+    function triggerVibrate(pattern) {
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
       } catch (e) {}
     }
 
-    function playCallAlert() {
-      try {
-        if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 450]);
-      } catch (e) {}
+    function playPrepBeep() {
+      triggerVibrate([160, 80, 160]);
+      playToneSequence([
+        { freq: 660, offset: 0, dur: 0.14, type: "triangle", vol: 0.14 },
+        { freq: 880, offset: 0.17, dur: 0.16, type: "triangle", vol: 0.16 }
+      ]);
+    }
 
+    function playCallAlert() {
+      triggerVibrate([450, 150, 450, 150, 650, 150, 450]);
+      playToneSequence([
+        { freq: 880, offset: 0, dur: 0.22, type: "sawtooth", vol: 0.24 },
+        { freq: 1174.66, offset: 0.24, dur: 0.22, type: "sawtooth", vol: 0.24 },
+        { freq: 880, offset: 0.5, dur: 0.22, type: "sawtooth", vol: 0.24 },
+        { freq: 1318.51, offset: 0.74, dur: 0.36, type: "sawtooth", vol: 0.26 }
+      ]);
+    }
+
+    function saveActiveTicketState() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = [880, 1174.66];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.16);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.18);
-          osc.stop(ctx.currentTime + i * 0.18 + 0.17);
-        });
+        if (!activeTicketNumber) {
+          localStorage.removeItem(ACTIVE_TICKET_STORAGE_KEY);
+          return;
+        }
+        localStorage.setItem(ACTIVE_TICKET_STORAGE_KEY, JSON.stringify({
+          nomorAntrean: activeTicketNumber,
+          meta: activeTicketMetaText,
+          rank: activeTicketRank
+        }));
       } catch (e) {}
+    }
+
+    function loadActiveTicketState() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_TICKET_STORAGE_KEY);
+        if (!raw) {
+          renderJagoanPage("form");
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.nomorAntrean) {
+          activeTicketNumber = String(parsed.nomorAntrean);
+          activeTicketMetaText = String(parsed.meta || "");
+          activeTicketRank = String(parsed.rank || "Reguler");
+          renderJagoanPage("waiting");
+        } else {
+          renderJagoanPage("form");
+        }
+      } catch (e) {
+        renderJagoanPage("form");
+      }
     }
 
     function renderBrandLogo(dataUrl) {
@@ -1305,41 +1613,77 @@
     }
 
     function syncUserTicketStatus(orderedItems) {
-      if (!activeTicketNumber || ticketBox.classList.contains("hidden")) return;
-
-      const mine = orderedItems.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
-      const rawStatus = String((mine && mine.status) || "").trim();
-      const isDone = mine && isDoneCoStatus(rawStatus);
-      const isCalled = mine && !isDone && isCallingStatus(rawStatus);
-      const callerName = mine && String(mine.adminPemanggil || "").trim();
-      const progress = getQueueProgressInfo(orderedItems, activeTicketNumber);
-
-      if (isDone) {
-        ticketAfterInfo.textContent = "Status giliran: Selesai CO";
-        prepReminderBox.classList.add("hidden");
-        calledAlertBox.classList.add("hidden");
-        doneCoBanner.classList.remove("hidden");
-        ticketAdminInfo.textContent = callerName
-          ? `Dilayani oleh: ${callerName} • Status: ${rawStatus}`
-          : `Status: ${rawStatus}`;
+      if (!activeTicketNumber) {
+        renderJagoanPage("form");
         return;
       }
 
-      doneCoBanner.classList.add("hidden");
+      ticketNumber.textContent = activeTicketNumber;
+      ticketGreeting.textContent = getSapaanByRank(activeTicketRank);
+      if (activeTicketMetaText) {
+        ticketMeta.textContent = activeTicketMetaText;
+      }
+
+      const mine = orderedItems.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
+
+      if (!mine) {
+        activeTicketNumber = null;
+        activeTicketMetaText = "";
+        userManualViewOnCalled = null;
+        saveActiveTicketState();
+        renderJagoanPage("form");
+        return;
+      }
+
+      const rawStatus = String(mine.status || "").trim();
+      const isDone = isDoneCoStatus(rawStatus);
+      const isCalled = !isDone && isCallingStatus(rawStatus);
+      const callerName = String(mine.adminPemanggil || "").trim() || "Admin";
+      const progress = getQueueProgressInfo(orderedItems, activeTicketNumber);
+
+      if (isDone) {
+        hasAlertedCurrentTicket = false;
+        prepReminderBox.classList.add("hidden");
+        goToCalledPageBtn.classList.add("hidden");
+        calledActiveBlock.classList.add("hidden");
+        doneCoBlock.classList.remove("hidden");
+        doneTicketNumber.textContent = activeTicketNumber;
+        doneTicketMeta.textContent = callerName
+          ? `Dilayani oleh: ${callerName} • Status: ${rawStatus}`
+          : `Status: ${rawStatus}`;
+        renderJagoanPage("called");
+        return;
+      }
+
+      doneCoBlock.classList.add("hidden");
+      calledActiveBlock.classList.remove("hidden");
       ticketAfterInfo.textContent = progress.afterText;
 
-      if (isCalled && callerName) {
+      if (isCalled) {
         prepReminderBox.classList.add("hidden");
-        ticketAdminInfo.textContent = `Dipanggil oleh: ${callerName}`;
-        calledAlertBox.innerHTML = `🔔 GILIRAN KAMU (${escapeHtml(activeTicketNumber)}) SUDAH DIPANGGIL!<br/>SILAKAN DATANG KE ADMIN <u>${escapeHtml(callerName)}</u>`;
-        calledAlertBox.classList.remove("hidden");
+        goToCalledPageBtn.classList.remove("hidden");
+        ticketAdminInfo.textContent = `Dipanggil oleh: ${callerName} (Buka Halaman Panggilan)`;
+
+        calledTicketNumber.textContent = activeTicketNumber;
+        calledTicketMeta.textContent = activeTicketMetaText || `${mine.namaJagoan} • ${mine.shift}`;
+        calledAdminName.textContent = callerName;
+        calledAdminInstructionName.textContent = callerName;
+
         if (!hasAlertedCurrentTicket) {
           hasAlertedCurrentTicket = true;
+          userManualViewOnCalled = null;
           playCallAlert();
         }
+
+        if (userManualViewOnCalled === "waiting") {
+          renderJagoanPage("waiting");
+        } else {
+          renderJagoanPage("called");
+        }
       } else {
-        calledAlertBox.classList.add("hidden");
         hasAlertedCurrentTicket = false;
+        userManualViewOnCalled = null;
+        goToCalledPageBtn.classList.add("hidden");
 
         if (progress.inActiveQueue && progress.aheadCount >= 1 && progress.aheadCount <= 3) {
           const prevLabel = progress.prevItem
@@ -1363,6 +1707,8 @@
         } else {
           ticketAdminInfo.textContent = "Menunggu admin on-shift / panggilan admin";
         }
+
+        renderJagoanPage("waiting");
       }
     }
 
@@ -1437,6 +1783,14 @@
       return sig;
     }
 
+    function syncJagoanDatalist(jagoanList, sig) {
+      const optionsHtml = jagoanList.map(item => {
+        return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.rank)}</option>`;
+      }).join("");
+      jagoanDatalist.innerHTML = optionsHtml;
+      return sig;
+    }
+
     async function loadBootstrap() {
       try {
         const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
@@ -1468,14 +1822,13 @@
 
         const nextMap = {};
         const jagoanSig = JSON.stringify(jagoanList);
-        const jagoanHtml = jagoanList.map(item => {
-          nextMap[item.nama] = item.rank;
-          return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.nama)} (${escapeHtml(item.rank)})</option>`;
-        }).join("");
+        jagoanList.forEach(item => {
+          nextMap[item.nama.toLowerCase()] = item.rank;
+        });
         jagoanMap = nextMap;
 
         if (jagoanSig !== lastJagoanOptionsSig) {
-          lastJagoanOptionsSig = syncSelectPreserveValue(jagoanSelect, jagoanHtml, jagoanSig, "-- Pilih Jagoan --");
+          lastJagoanOptionsSig = syncJagoanDatalist(jagoanList, jagoanSig);
         }
 
         const shiftSig = JSON.stringify(shifts);
@@ -1498,6 +1851,8 @@
       statTotal.textContent = String(ordered.length);
       const calledItem = ordered.find(i => !isDoneCoStatus(i.status) && isCallingStatus(i.status));
       statCalling.textContent = calledItem ? `${calledItem.nomorAntrean} (${calledItem.namaJagoan})` : "-";
+      const doneCount = ordered.filter(i => isDoneCoStatus(i.status)).length;
+      statDoneCo.textContent = String(doneCount);
     }
 
     async function postAction(payload) {
@@ -1508,13 +1863,25 @@
     refreshBtn.addEventListener("click", loadBootstrap);
 
     ambilBtn.addEventListener("click", async () => {
-      const namaJagoan = jagoanSelect.value;
+      if (activeTicketNumber) {
+        const existing = latestQueue.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
+        if (existing && !isDoneCoStatus(existing.status)) {
+          alert(`Kamu masih punya nomor antrean aktif (${activeTicketNumber}). Tunggu sampai giliran dipanggil / selesai CO ya.`);
+          syncUserTicketStatus(latestQueue);
+          return;
+        }
+      }
+
+      ensureAudioContext();
+      triggerVibrate(80);
+
+      const namaJagoan = String(jagoanInput.value || "").trim();
       const shift = shiftSelect.value;
       const kendalaBase = kendalaSelect.value;
       const detailIsu = String(customIssueInput.value || "").trim();
 
-      if (!namaJagoan || !shift || !kendalaBase) {
-        alert("Pilih nama jagoan, shift, dan kendala dulu ya.");
+      if (!namaJagoan || !shift) {
+        alert("Isi nama jagoan dan pilih shift dulu ya.");
         return;
       }
 
@@ -1526,7 +1893,7 @@
 
       const kendalaFinal = kendalaBase === "Lainnya (Input Isu)"
         ? `Lainnya (Input Isu): ${detailIsu}`
-        : kendalaBase;
+        : (kendalaBase || "-");
 
       ambilBtn.disabled = true;
       ambilBtn.textContent = "Mengecek jarak ke depot...";
@@ -1545,7 +1912,7 @@
         locNote.textContent = `✅ Terverifikasi di sekitar depot (±${jarakBulat} m).`;
         ambilBtn.textContent = "Memproses antrean...";
 
-        const rank = jagoanMap[namaJagoan] || "Reguler";
+        const rank = jagoanMap[namaJagoan.toLowerCase()] || "Reguler";
         const json = await postAction({
           action: "takeTicket",
           namaJagoan,
@@ -1562,24 +1929,25 @@
 
         const { nomorAntrean, waktuMasuk, queueToday } = json.data;
         activeTicketNumber = nomorAntrean;
+        activeTicketRank = rank;
+        activeTicketMetaText = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendalaFinal} • Masuk: ${waktuMasuk}`;
+        userManualViewOnCalled = null;
         hasAlertedCurrentTicket = false;
         hasNotifiedPrepWindow = false;
+        saveActiveTicketState();
 
         ticketNumber.textContent = nomorAntrean;
         ticketGreeting.textContent = getSapaanByRank(rank);
-        ticketMeta.textContent = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendalaFinal} • Masuk: ${waktuMasuk}`;
-        ticketBox.classList.remove("hidden");
-        ambilBtn.classList.add("hidden");
+        ticketMeta.textContent = activeTicketMetaText;
+        renderJagoanPage("waiting");
+        renderTop10(TOP10_LIST);
+        tampilkanMeme();
 
         latestQueue = arrangeQueueSkipToEnd(queueToday || []);
         updateTopStats(latestQueue);
         syncUserTicketStatus(latestQueue);
 
-        renderTop10(TOP10_LIST);
-        top10AfterTicketSection.classList.remove("hidden");
-        memeAfterTicketSection.classList.remove("hidden");
-        tampilkanMeme();
-        top10AfterTicketSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        page2WaitingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
         if (isAdminUnlocked) {
           renderQueue(latestQueue);
@@ -1595,15 +1963,17 @@
 
     ambilLagiBtn.addEventListener("click", () => {
       activeTicketNumber = null;
+      activeTicketMetaText = "";
+      userManualViewOnCalled = null;
       hasAlertedCurrentTicket = false;
       hasNotifiedPrepWindow = false;
-      ticketBox.classList.add("hidden");
-      calledAlertBox.classList.add("hidden");
+      saveActiveTicketState();
+      jagoanInput.value = "";
+      kendalaSelect.value = "";
+      customIssueBox.classList.add("hidden");
+      customIssueInput.value = "";
       prepReminderBox.classList.add("hidden");
-      doneCoBanner.classList.add("hidden");
-      ambilBtn.classList.remove("hidden");
-      top10AfterTicketSection.classList.add("hidden");
-      memeAfterTicketSection.classList.add("hidden");
+      renderJagoanPage("form");
     });
 
     function renderQueue(items) {
@@ -1633,7 +2003,7 @@
           ? "pill-status done"
           : (calling ? "pill-status calling" : "pill-status");
 
-        const infoKendala = item.kendala ? ` • Kendala: <b>${escapeHtml(item.kendala)}</b>` : "";
+        const infoKendala = (item.kendala && item.kendala !== "-") ? ` • Kendala: <b>${escapeHtml(item.kendala)}</b>` : "";
         const infoAdmin = callerName
           ? ` • Dipanggil: <b>${escapeHtml(callerName)}</b>${item.waktuDipanggil ? ` (${escapeHtml(item.waktuDipanggil)})` : ""}`
           : "";
@@ -1782,8 +2152,9 @@
     }
 
     initBrandLogo();
+    loadActiveTicketState();
     loadBootstrap();
-    setInterval(loadBootstrap, 15000);
+    setInterval(loadBootstrap, 10000);
   </script>
 </body>
 </html>
