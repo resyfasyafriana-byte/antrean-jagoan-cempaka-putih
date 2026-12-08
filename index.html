@@ -319,7 +319,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Halaman 2: Waiting Room Tabs */
     .wr-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -428,7 +427,6 @@
       line-height: 1.45;
     }
 
-    /* Halaman 3: Layar Dipanggil & Selesai CO */
     .called-page-card {
       border: 2px solid var(--red-bright);
       background: linear-gradient(160deg, rgba(220, 38, 38, 0.25), #121216 55%);
@@ -1114,7 +1112,7 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzfO9KPVAUxTVSR5sp6MkRp_rl3_5Ul5RujBBBtsMn04idQ7teX-ypuMXwVU38i-q8/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwa6Wfa3t0w1hpatIRGp1_yyiCsQHBaYXrPAnn5UBOiMb2QJhMljaGyOycqBm1-FMM/exec";
     const ADMIN_PIN = "0112024";
     const LOGO_STORAGE_KEY = "jago_coffee_logo_cempaka_putih";
     const ONSHIFT_STORAGE_KEY = "jago_coffee_onshift_cempaka_putih";
@@ -1143,7 +1141,7 @@
     let activeTicketNumber = null;
     let activeTicketMetaText = "";
     let activeTicketRank = "Reguler";
-    let userManualViewOnCalled = null; // null = ikuti status otomatis, "waiting" = paksa lihat waiting room
+    let userManualViewOnCalled = null;
     let hasAlertedCurrentTicket = false;
     let hasNotifiedPrepWindow = false;
     let lastJagoanOptionsSig = "";
