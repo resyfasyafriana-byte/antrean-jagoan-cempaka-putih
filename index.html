@@ -20,9 +20,7 @@
       --green: #16a34a;
       --green-soft: rgba(22, 163, 74, 0.18);
     }
-
     * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -33,9 +31,7 @@
         var(--bg-black);
       color: var(--white);
     }
-
     .container { max-width: 1180px; margin: 0 auto; }
-
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -49,14 +45,12 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       margin-bottom: 20px;
     }
-
     .brand-left {
       display: flex;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
-
     .logo-box {
       width: 66px;
       height: 66px;
@@ -69,14 +63,12 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-
     .logo-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       padding: 4px;
     }
-
     .logo-fallback {
       font-size: 11px;
       font-weight: 900;
@@ -85,7 +77,6 @@
       line-height: 1.2;
       padding: 4px;
     }
-
     .badge-red {
       display: inline-block;
       padding: 4px 11px;
@@ -98,28 +89,23 @@
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-
     .topbar h1 {
       margin: 0;
       font-size: 26px;
       font-weight: 900;
       color: var(--white);
     }
-
     .topbar h1 span { color: var(--red-bright); }
-
     .topbar p {
       margin: 5px 0 0;
       font-size: 13px;
       color: var(--muted);
     }
-
     .topbar-stats {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .stat-chip {
       padding: 10px 14px;
       border-radius: 14px;
@@ -127,30 +113,24 @@
       border: 1px solid var(--border);
       min-width: 120px;
     }
-
     .stat-chip.stat-done {
       border-color: rgba(22, 163, 74, 0.55);
       background: rgba(22, 163, 74, 0.12);
     }
-
     .stat-chip small { display: block; font-size: 11px; color: var(--muted); }
     .stat-chip strong { font-size: 15px; font-weight: 800; color: var(--white); }
-
     .grid-layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
     }
-
     @media (min-width: 900px) {
       .grid-layout {
         grid-template-columns: 440px 1fr;
         align-items: start;
       }
     }
-
     .left-stack { display: flex; flex-direction: column; gap: 20px; }
-
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -158,7 +138,6 @@
       padding: 20px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
-
     .card-header {
       display: flex;
       align-items: center;
@@ -168,14 +147,12 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-
     .card-header h2 {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
       color: var(--white);
     }
-
     .step-pill {
       display: inline-flex;
       align-items: center;
@@ -188,7 +165,6 @@
       border: 1px solid var(--border);
       color: var(--muted);
     }
-
     .tag-white {
       font-size: 11px;
       font-weight: 800;
@@ -197,7 +173,6 @@
       background: var(--white);
       color: var(--bg-black);
     }
-
     .tag-red {
       font-size: 11px;
       font-weight: 800;
@@ -206,7 +181,6 @@
       background: var(--red);
       color: var(--white);
     }
-
     .jagoan-onshift-strip {
       margin-bottom: 14px;
       padding: 10px 12px;
@@ -217,14 +191,12 @@
       color: var(--muted);
       line-height: 1.4;
     }
-
     .jagoan-onshift-strip strong {
       color: var(--white);
       display: block;
       margin-top: 2px;
       font-size: 13px;
     }
-
     label {
       display: block;
       font-size: 12.5px;
@@ -232,16 +204,13 @@
       color: var(--white);
       margin: 12px 0 6px;
     }
-
     label:first-of-type { margin-top: 0; }
-
     .field-hint {
       display: block;
       margin-top: 5px;
       font-size: 11px;
       color: #a1a1aa;
     }
-
     select, input[type="text"], input[type="file"], input[type="password"] {
       width: 100%;
       padding: 11px 13px;
@@ -252,11 +221,9 @@
       font-size: 13.5px;
       outline: none;
     }
-
     input[type="text"]::placeholder, input[type="password"]::placeholder {
       color: #a1a1aa;
     }
-
     .custom-issue-box {
       margin-top: 10px;
       padding: 12px;
@@ -264,12 +231,10 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(239, 68, 68, 0.45);
     }
-
     .custom-issue-box label {
       margin-top: 0;
       color: var(--red-bright);
     }
-
     .footer-rule-note {
       margin-top: 12px;
       padding: 10px 12px;
@@ -281,14 +246,12 @@
       color: var(--white);
       line-height: 1.45;
     }
-
     .loc-sub {
       margin-top: 8px;
       font-size: 11.5px;
       color: var(--muted);
       line-height: 1.4;
     }
-
     .btn {
       width: 100%;
       padding: 12px 15px;
@@ -298,27 +261,23 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .btn-red {
       margin-top: 12px;
       background: linear-gradient(135deg, var(--red-bright), #b91c1c);
       color: var(--white);
       box-shadow: 0 10px 22px rgba(220, 38, 38, 0.35);
     }
-
     .btn-white {
       margin-top: 10px;
       background: var(--white);
       color: var(--bg-black);
     }
-
     .btn-dark {
       margin-top: 10px;
       background: var(--bg-soft);
       color: var(--white);
       border: 1px solid var(--border);
     }
-
     .wr-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -329,7 +288,6 @@
       background: var(--bg-soft);
       border: 1px solid var(--border);
     }
-
     .wr-tab-btn {
       padding: 10px 12px;
       border-radius: 10px;
@@ -340,26 +298,22 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .wr-tab-btn.active {
       background: var(--red);
       color: var(--white);
       box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
     }
-
     .wr-subpanel {
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
-
     .ticket-card {
       padding: 16px;
       border-radius: 16px;
       background: linear-gradient(155deg, rgba(220, 38, 38, 0.2), rgba(18, 18, 22, 0.96));
       border: 1px solid var(--red-bright);
     }
-
     .ticket-top {
       display: flex;
       justify-content: space-between;
@@ -369,7 +323,6 @@
       letter-spacing: 0.06em;
       color: var(--white);
     }
-
     .ticket-num {
       font-size: 28px;
       font-weight: 900;
@@ -378,7 +331,6 @@
       padding: 2px 12px;
       border-radius: 10px;
     }
-
     .ticket-greet {
       margin: 12px 0 8px;
       font-size: 15px;
@@ -386,7 +338,6 @@
       line-height: 1.45;
       color: var(--white);
     }
-
     .after-line-box {
       margin: 10px 0 6px;
       padding: 10px 12px;
@@ -396,7 +347,6 @@
       font-size: 12.5px;
       font-weight: 800;
     }
-
     .skipped-banner {
       margin-top: 10px;
       padding: 12px 14px;
@@ -407,7 +357,6 @@
       font-size: 12.5px;
       line-height: 1.5;
     }
-
     .skipped-banner strong {
       display: block;
       font-size: 13.5px;
@@ -415,7 +364,6 @@
       color: #fde68a;
       margin-bottom: 4px;
     }
-
     .prep-reminder-box {
       margin-top: 8px;
       padding: 10px 12px;
@@ -427,7 +375,6 @@
       font-weight: 700;
       line-height: 1.45;
     }
-
     .ticket-admin-info {
       margin: 8px 0;
       padding: 9px 12px;
@@ -438,19 +385,16 @@
       color: var(--white);
       line-height: 1.45;
     }
-
     .ticket-sub {
       font-size: 12px;
       color: var(--muted);
       display: block;
       line-height: 1.45;
     }
-
     .called-page-card {
       border: 2px solid var(--red-bright);
       background: linear-gradient(160deg, rgba(220, 38, 38, 0.25), #121216 55%);
     }
-
     .called-hero {
       text-align: center;
       padding: 20px 16px;
@@ -459,7 +403,6 @@
       border: 1px solid rgba(239, 68, 68, 0.5);
       animation: pulseCall 0.9s infinite;
     }
-
     .called-badge-big {
       display: inline-block;
       padding: 5px 12px;
@@ -471,7 +414,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-
     .called-number-giant {
       margin: 12px 0 6px;
       font-size: 44px;
@@ -479,7 +421,6 @@
       line-height: 1.05;
       color: var(--white);
     }
-
     .called-admin-box {
       margin-top: 14px;
       padding: 16px;
@@ -488,7 +429,6 @@
       color: var(--bg-black);
       text-align: center;
     }
-
     .called-admin-box small {
       display: block;
       font-size: 11px;
@@ -497,7 +437,6 @@
       letter-spacing: 0.05em;
       color: #52525b;
     }
-
     .called-admin-box strong {
       display: block;
       margin-top: 4px;
@@ -505,7 +444,6 @@
       font-weight: 900;
       color: var(--red);
     }
-
     .called-instruction {
       margin-top: 12px;
       padding: 12px 14px;
@@ -517,7 +455,6 @@
       color: var(--white);
       text-align: center;
     }
-
     .done-co-banner {
       margin-top: 10px;
       padding: 18px 14px;
@@ -530,7 +467,6 @@
       line-height: 1.55;
       text-align: center;
     }
-
     .done-co-closing-quote {
       display: block;
       margin-top: 10px;
@@ -542,18 +478,15 @@
       font-weight: 900;
       letter-spacing: 0.02em;
     }
-
     @keyframes pulseCall {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.02); }
     }
-
     .top10-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
     .top10-row {
       display: flex;
       align-items: center;
@@ -565,19 +498,16 @@
       border: 1px solid var(--border);
       font-size: 13px;
     }
-
     .top10-row.top-three {
       border-color: rgba(239, 68, 68, 0.45);
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), var(--bg-soft));
     }
-
     .top10-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
-
     .rank-badge {
       display: inline-flex;
       align-items: center;
@@ -592,12 +522,10 @@
       font-weight: 900;
       flex-shrink: 0;
     }
-
     .top10-row.top-three .rank-badge {
       background: var(--red);
       color: var(--white);
     }
-
     .top10-name {
       font-weight: 700;
       color: var(--white);
@@ -605,7 +533,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .top10-cups {
       font-size: 12px;
       font-weight: 800;
@@ -615,7 +542,6 @@
       border-radius: 999px;
       flex-shrink: 0;
     }
-
     .meme-stage {
       border-radius: 14px;
       background: var(--bg-soft);
@@ -628,7 +554,6 @@
       justify-content: center;
       align-items: center;
     }
-
     .meme-stage img {
       max-width: 100%;
       max-height: 260px;
@@ -636,31 +561,26 @@
       object-fit: contain;
       display: block;
     }
-
     .meme-placeholder {
       padding: 18px 10px;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.45;
     }
-
     .meme-placeholder strong {
       display: block;
       color: var(--white);
       font-size: 14px;
       margin-bottom: 4px;
     }
-
     .meme-cap {
       margin: 10px 0 0;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--white);
     }
-
     .admin-column-desktop { display: none; }
     @media (min-width: 900px) { .admin-column-desktop { display: block; } }
-
     .mobile-admin-notice {
       padding: 16px;
       border-radius: 16px;
@@ -670,29 +590,24 @@
       font-size: 13px;
     }
     @media (min-width: 900px) { .mobile-admin-notice { display: none; } }
-
     .pin-box {
       padding: 18px;
       border-radius: 14px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
     }
-
     .pin-box p {
       margin: 6px 0 12px;
       font-size: 13px;
       color: var(--muted);
     }
-
     .pin-row {
       display: flex;
       gap: 10px;
       align-items: center;
     }
-
     .pin-row input { flex: 1; }
     .pin-row button { width: auto; margin-top: 0; padding: 11px 18px; }
-
     .onshift-box {
       padding: 14px 16px;
       border-radius: 14px;
@@ -700,7 +615,6 @@
       border: 1px solid rgba(239, 68, 68, 0.4);
       margin-bottom: 14px;
     }
-
     .onshift-top {
       display: flex;
       justify-content: space-between;
@@ -708,7 +622,6 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
     .onshift-top small {
       display: block;
       font-size: 11px;
@@ -716,19 +629,16 @@
       color: var(--red-bright);
       text-transform: uppercase;
     }
-
     .onshift-top strong {
       font-size: 15px;
       color: var(--white);
     }
-
     .btn-refresh {
       width: auto;
       padding: 10px 14px;
       background: var(--white);
       color: var(--bg-black);
     }
-
     .multi-admin-picker {
       margin-top: 12px;
       padding: 12px;
@@ -736,7 +646,6 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
     }
-
     .multi-admin-header {
       display: flex;
       justify-content: space-between;
@@ -745,19 +654,16 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-
     .multi-admin-header span {
       font-size: 12px;
       font-weight: 700;
       color: var(--white);
     }
-
     .admin-chips-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .admin-check-pill {
       display: inline-flex;
       align-items: center;
@@ -772,7 +678,6 @@
       cursor: pointer;
       user-select: none;
     }
-
     .admin-check-pill input[type="checkbox"] {
       accent-color: var(--red-bright);
       width: 14px;
@@ -780,7 +685,6 @@
       margin: 0;
       cursor: pointer;
     }
-
     .admin-tools-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -789,30 +693,25 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
-
     .queue-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-
     .queue-card {
       padding: 14px 16px;
       border-radius: 14px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
     }
-
     .queue-card.is-calling {
       border-color: var(--red-bright);
       background: linear-gradient(155deg, rgba(220, 38, 38, 0.14), var(--bg-soft));
     }
-
     .queue-card.is-done {
       opacity: 0.72;
       border-color: rgba(22, 163, 74, 0.45);
     }
-
     .queue-top {
       display: flex;
       justify-content: space-between;
@@ -820,13 +719,11 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .queue-title {
       font-size: 15px;
       font-weight: 800;
       color: var(--white);
     }
-
     .pill-status {
       font-size: 11px;
       font-weight: 800;
@@ -835,38 +732,32 @@
       background: var(--white);
       color: var(--bg-black);
     }
-
     .pill-status.calling {
       background: var(--red-bright);
       color: var(--white);
     }
-
     .pill-status.done {
       background: var(--green);
       color: var(--white);
     }
-
     .queue-meta {
       margin: 7px 0 0;
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
     }
-
     .queue-after {
       margin-top: 6px;
       font-size: 12px;
       font-weight: 700;
       color: var(--white);
     }
-
     .queue-btns {
       display: flex;
       gap: 8px;
       margin-top: 12px;
       flex-wrap: wrap;
     }
-
     .btn-mini {
       flex: 1;
       min-width: 100px;
@@ -877,16 +768,13 @@
       border: none;
       cursor: pointer;
     }
-
     .btn-mini:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
-
     .b-call { background: var(--red-bright); color: var(--white); }
     .b-skip { background: var(--white); color: var(--bg-black); }
     .b-done { background: #27272a; color: var(--white); border: 1px solid var(--border); }
-
     .empty-state {
       padding: 26px 16px;
       text-align: center;
@@ -896,7 +784,6 @@
       color: var(--muted);
       font-size: 13px;
     }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -914,7 +801,6 @@
           <p>Ambil antrean di area depot, tunggu di waiting room, lalu datang ke admin saat dipanggil.</p>
         </div>
       </div>
-
       <div class="topbar-stats">
         <div class="stat-chip">
           <small>Antrean Hari Ini</small>
@@ -930,7 +816,6 @@
         </div>
       </div>
     </header>
-
     <main class="grid-layout">
       <div class="left-stack">
         <!-- HALAMAN 1: AMBIL ANTREAN -->
@@ -939,12 +824,10 @@
             <h2>Ambil Nomor Antrean</h2>
             <span class="step-pill">HALAMAN 1 / 3</span>
           </div>
-
           <div class="jagoan-onshift-strip">
             <span>Admin On-Shift Saat Ini</span>
             <strong id="jagoanOnShiftText">Menunggu admin on-shift dipilih...</strong>
           </div>
-
           <label for="jagoanInput">Nama Jagoan (Wajib Terdaftar — Ketik atau Scroll Daftar)</label>
           <input
             id="jagoanInput"
@@ -955,10 +838,8 @@
           />
           <datalist id="jagoanDatalist"></datalist>
           <small class="field-hint">Hanya nama yang ada di daftar MasterJagoan yang bisa mengambil antrean.</small>
-
           <label for="shiftSelect">Shift</label>
           <select id="shiftSelect"><option value="">-- Memuat shift... --</option></select>
-
           <label for="kendalaSelect">Kendala (Opsional)</label>
           <select id="kendalaSelect">
             <option value="">-- Tidak ada / Kosongkan --</option>
@@ -966,27 +847,22 @@
             <option value="Es Batu">Es Batu</option>
             <option value="Lainnya (Input Isu)">Lainnya (Input Isu)</option>
           </select>
-
           <div id="customIssueBox" class="custom-issue-box hidden">
             <label for="customIssueInput">Tulis Detail Isu Kendala</label>
             <input id="customIssueInput" type="text" placeholder="Contoh: scan barcode bermasalah / item selisih..." />
           </div>
-
           <div class="footer-rule-note">
             Ambil antrean hanya di depot dan tunggu sampai giliran mu. Jika belum maju, tunggu admin memproses antrean.
           </div>
           <div id="locNote" class="loc-sub">📍 Lokasi diperiksa otomatis saat klik ambil antrean.</div>
-
           <button id="ambilBtn" class="btn btn-red" type="button">Ambil Nomor Antrean</button>
         </section>
-
         <!-- HALAMAN 2: WAITING ROOM (TIKET + TAB TOP 10 & MEME) -->
         <section id="page2WaitingCard" class="card hidden">
           <div class="card-header">
             <h2>Waiting Room</h2>
             <span class="step-pill">HALAMAN 2 / 3</span>
           </div>
-
           <div class="ticket-card">
             <div class="ticket-top">
               <span>NOMOR GILIRAN KAMU</span>
@@ -1005,12 +881,10 @@
               🔔 Lihat Halaman Panggilan Admin
             </button>
           </div>
-
           <div class="wr-tabs">
             <button id="tabTop10Btn" class="wr-tab-btn active" type="button">🏆 TOP 10 Kemarin</button>
             <button id="tabMemeBtn" class="wr-tab-btn" type="button">😂 Meme Sambil Nunggu</button>
           </div>
-
           <div id="wrTop10Panel" class="wr-subpanel">
             <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
               <h2 style="font-size:14px;">TOP 10 Penjualan Kemarin</h2>
@@ -1020,7 +894,6 @@
               <div class="empty-state">Belum ada data TOP 10 hari kemarin.</div>
             </div>
           </div>
-
           <div id="wrMemePanel" class="wr-subpanel hidden">
             <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
               <h2 style="font-size:14px;">Meme Sambil Nunggu</h2>
@@ -1037,39 +910,32 @@
             <button id="memeBtn" class="btn btn-white" type="button">Ganti Meme</button>
           </div>
         </section>
-
         <!-- HALAMAN 3: DIPANGGIL ADMIN / SELESAI CO -->
         <section id="page3CalledCard" class="card called-page-card hidden">
           <div class="card-header">
             <h2>Giliran Dipanggil</h2>
             <span class="tag-red">HALAMAN 3 / 3</span>
           </div>
-
           <div id="calledActiveBlock">
             <div class="called-hero">
               <span class="called-badge-big">🔔 Giliran Kamu Dipanggil</span>
               <div id="calledTicketNumber" class="called-number-giant">#01</div>
               <small id="calledTicketMeta" class="ticket-sub"></small>
             </div>
-
             <div class="called-admin-box">
               <small>Silakan Datang Ke Admin</small>
               <strong id="calledAdminName">-</strong>
             </div>
-
             <div class="called-instruction">
               Segera merapat ke meja/lokasi admin <b id="calledAdminInstructionName">-</b> untuk proses checkout.
             </div>
-
             <button id="replayAlarmBtn" class="btn btn-red" type="button">
               🔊 Bunyikan &amp; Getarkan Panggilan Lagi
             </button>
-
             <button id="backToWaitingBtn" class="btn btn-dark" type="button">
               Kembali ke Waiting Room (TOP 10 / Meme)
             </button>
           </div>
-
           <div id="doneCoBlock" class="hidden">
             <div class="done-co-banner">
               ✅ Proses checkout nomor <span id="doneTicketNumber">-</span> sudah SELESAI CO.
@@ -1080,19 +946,16 @@
           </div>
         </section>
       </div>
-
       <!-- PANEL ADMIN (LAPTOP) -->
       <div>
         <div class="mobile-admin-notice">
           <b>Panel Admin Khusus Laptop:</b> Pengelolaan antrean dilakukan melalui layar laptop dengan PIN admin.
         </div>
-
         <section class="card admin-column-desktop">
           <div class="card-header">
             <h2>Panel Admin &amp; Daftar Antrean</h2>
             <span class="tag-white">LAPTOP + PIN</span>
           </div>
-
           <div id="adminLockBox" class="pin-box">
             <strong>Kunci Akses Admin Laptop</strong>
             <p>Masukkan PIN admin untuk membuka daftar admin on-shift dan antrean.</p>
@@ -1101,7 +964,6 @@
               <button id="unlockAdminBtn" class="btn btn-red" type="button">Buka Panel</button>
             </div>
           </div>
-
           <div id="adminUnlockedBox" class="hidden">
             <div class="onshift-box">
               <div class="onshift-top">
@@ -1111,7 +973,6 @@
                 </div>
                 <button id="refreshBtn" class="btn btn-refresh" type="button">↻ Muat Ulang</button>
               </div>
-
               <div class="multi-admin-picker">
                 <div class="multi-admin-header">
                   <span>Pilih Admin Yang On-Shift (bisa lebih dari 1 dari MasterAdmin):</span>
@@ -1123,7 +984,6 @@
                   <span style="font-size:12px; color:var(--muted);">Memuat daftar MasterAdmin...</span>
                 </div>
               </div>
-
               <div class="admin-tools-grid">
                 <div>
                   <label for="callerAdminSelect">Admin Yang Memanggil (Pilih 1)</label>
@@ -1141,7 +1001,6 @@
                 </div>
               </div>
             </div>
-
             <div id="queueList" class="queue-stack">
               <div class="empty-state">Belum ada antrean hari ini.</div>
             </div>
@@ -1150,27 +1009,23 @@
       </div>
     </main>
   </div>
-
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzcrfvcooYxw8dsttQfkc6acSD0Kod_PXoIAuNVuP_a1awfzGpyNCPsOW7_gn8ROaY/exec";
     const ADMIN_PIN = "0112024";
     const LOGO_STORAGE_KEY = "jago_coffee_logo_cempaka_putih";
     const ONSHIFT_STORAGE_KEY = "jago_coffee_onshift_cempaka_putih";
     const ACTIVE_TICKET_STORAGE_KEY = "jago_coffee_active_ticket_cempaka_putih";
-
     const DEPOT_LAT = -6.1865984;
     const DEPOT_LNG = 106.856448;
     const MAX_RADIUS_METERS = 1500;
-    
     const SAPAAN_RANK = {
-  "eagle": "SELAMAT DATANG OUR EAGLE CEMPAKA TERJOSJISSSS!! selamat bekerjaa!",
-  "captain": "EH EH EH ADA CAPTAIN CEMPAKA DISINI!! Master? UDAH PASTI DONK!! selamat bekerjaa!",
-  "master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
-  "star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
-  "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
-  "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
-};
-
+      "eagle": "SELAMAT DATANG OUR EAGLE CEMPAKA TERJOSJISSSS!! selamat bekerjaa!",
+      "captain": "EH EH EH ADA CAPTAIN CEMPAKA DISINI!! Master? UDAH PASTI DONK!! selamat bekerjaa!",
+      "master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
+      "star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
+      "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
+      "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
+    };
     let DAFTAR_MEME = [];
     let TOP10_LIST = [];
     let idxMeme = 0;
@@ -1184,8 +1039,12 @@
     let activeTicketNumber = null;
     let activeTicketMetaText = "";
     let activeTicketRank = "Reguler";
+    let activeTicketPage = "waiting";
     let userManualViewOnCalled = null;
     let lastCallAlertKey = "";
+    let lastSkipAlertKey = "";
+    const SKIP_MP3_URL = "https://raw.githubusercontent.com/resyfasyafriana-byte/antrean-jagoan-cempaka-putih/main/skip-5s.mp3";
+    let skipAudioPlayer = null;
     let hasNotifiedPrepWindow = false;
     let lastJagoanOptionsSig = "";
     let lastShiftOptionsSig = "";
@@ -1193,7 +1052,6 @@
     let lastMemeSig = "";
     let lastTop10Sig = "";
     let sharedAudioCtx = null;
-
     const brandLogoImg = document.getElementById("brandLogoImg");
     const brandLogoFallback = document.getElementById("brandLogoFallback");
     const uploadLogoBtn = document.getElementById("uploadLogoBtn");
@@ -1206,11 +1064,9 @@
     const jagoanOnShiftText = document.getElementById("jagoanOnShiftText");
     const masterAdminCheckboxes = document.getElementById("masterAdminCheckboxes");
     const saveOnShiftBtn = document.getElementById("saveOnShiftBtn");
-
     const page1FormCard = document.getElementById("page1FormCard");
     const page2WaitingCard = document.getElementById("page2WaitingCard");
     const page3CalledCard = document.getElementById("page3CalledCard");
-
     const jagoanInput = document.getElementById("jagoanInput");
     const jagoanDatalist = document.getElementById("jagoanDatalist");
     const shiftSelect = document.getElementById("shiftSelect");
@@ -1221,7 +1077,6 @@
     const ambilLagiBtn = document.getElementById("ambilLagiBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const locNote = document.getElementById("locNote");
-
     const ticketNumber = document.getElementById("ticketNumber");
     const ticketGreeting = document.getElementById("ticketGreeting");
     const ticketAfterInfo = document.getElementById("ticketAfterInfo");
@@ -1231,12 +1086,10 @@
     const ticketAdminInfo = document.getElementById("ticketAdminInfo");
     const ticketMeta = document.getElementById("ticketMeta");
     const goToCalledPageBtn = document.getElementById("goToCalledPageBtn");
-
     const tabTop10Btn = document.getElementById("tabTop10Btn");
     const tabMemeBtn = document.getElementById("tabMemeBtn");
     const wrTop10Panel = document.getElementById("wrTop10Panel");
     const wrMemePanel = document.getElementById("wrMemePanel");
-
     const calledActiveBlock = document.getElementById("calledActiveBlock");
     const calledTicketNumber = document.getElementById("calledTicketNumber");
     const calledTicketMeta = document.getElementById("calledTicketMeta");
@@ -1244,11 +1097,9 @@
     const calledAdminInstructionName = document.getElementById("calledAdminInstructionName");
     const replayAlarmBtn = document.getElementById("replayAlarmBtn");
     const backToWaitingBtn = document.getElementById("backToWaitingBtn");
-
     const doneCoBlock = document.getElementById("doneCoBlock");
     const doneTicketNumber = document.getElementById("doneTicketNumber");
     const doneTicketMeta = document.getElementById("doneTicketMeta");
-
     const top10ListEl = document.getElementById("top10List");
     const adminLockBox = document.getElementById("adminLockBox");
     const adminUnlockedBox = document.getElementById("adminUnlockedBox");
@@ -1262,7 +1113,6 @@
     const memePlaceholder = document.getElementById("memePlaceholder");
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
-
     function requestSystemNotificationPermission() {
       try {
         if (typeof Notification !== "undefined" && Notification.permission === "default") {
@@ -1270,7 +1120,6 @@
         }
       } catch (e) {}
     }
-
     function showSystemCallNotification(nomor, adminName) {
       try {
         if (typeof Notification !== "undefined" && Notification.permission === "granted") {
@@ -1283,7 +1132,6 @@
         }
       } catch (e) {}
     }
-
     tabTop10Btn.addEventListener("click", () => {
       ensureAudioContext();
       tabTop10Btn.classList.add("active");
@@ -1292,7 +1140,6 @@
       wrMemePanel.classList.add("hidden");
       renderTop10(TOP10_LIST);
     });
-
     tabMemeBtn.addEventListener("click", () => {
       ensureAudioContext();
       tabMemeBtn.classList.add("active");
@@ -1301,39 +1148,39 @@
       wrTop10Panel.classList.add("hidden");
       tampilkanMeme();
     });
-
     backToWaitingBtn.addEventListener("click", () => {
       ensureAudioContext();
       userManualViewOnCalled = "waiting";
       renderJagoanPage("waiting");
     });
-
     goToCalledPageBtn.addEventListener("click", () => {
       ensureAudioContext();
       userManualViewOnCalled = null;
       playCallAlert();
       renderJagoanPage("called");
     });
-
     replayAlarmBtn.addEventListener("click", () => {
       ensureAudioContext();
       playCallAlert();
     });
-
     function renderJagoanPage(pageName) {
       page1FormCard.classList.add("hidden");
       page2WaitingCard.classList.add("hidden");
       page3CalledCard.classList.add("hidden");
-
       if (pageName === "waiting") {
+        activeTicketPage = "waiting";
         page2WaitingCard.classList.remove("hidden");
       } else if (pageName === "called") {
+        activeTicketPage = "called";
         page3CalledCard.classList.remove("hidden");
       } else {
+        activeTicketPage = "form";
         page1FormCard.classList.remove("hidden");
       }
+      if (activeTicketNumber && activeTicketPage !== "form") {
+        saveActiveTicketState();
+      }
     }
-
     kendalaSelect.addEventListener("change", () => {
       if (kendalaSelect.value === "Lainnya (Input Isu)") {
         customIssueBox.classList.remove("hidden");
@@ -1343,21 +1190,17 @@
         customIssueInput.value = "";
       }
     });
-
     function isDoneCoStatus(statusText) {
       const st = String(statusText || "").trim().toLowerCase();
       return st.includes("selesai") || st.includes("done co") || st === "co";
     }
-
     function isCallingStatus(statusText) {
       return String(statusText || "").trim().toLowerCase().includes("panggil");
     }
-
     function isSkippedStatus(statusText) {
       const st = String(statusText || "").trim().toLowerCase();
       return st.includes("lewat") || st.includes("skip");
     }
-
     function ensureAudioContext() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1373,11 +1216,9 @@
         return null;
       }
     }
-
     function playToneSequence(notes) {
       const ctx = ensureAudioContext();
       if (!ctx) return;
-
       const playNow = () => {
         const startAt = ctx.currentTime + 0.02;
         notes.forEach(n => {
@@ -1394,14 +1235,12 @@
           osc.stop(startAt + n.offset + n.dur + 0.02);
         });
       };
-
       if (ctx.state === "suspended") {
         ctx.resume().then(playNow).catch(playNow);
       } else {
         playNow();
       }
     }
-
     function triggerVibrate(pattern) {
       try {
         if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -1409,7 +1248,6 @@
         }
       } catch (e) {}
     }
-
     function playPrepBeep() {
       triggerVibrate([200, 90, 200, 90, 200]);
       playToneSequence([
@@ -1418,10 +1256,37 @@
         { freq: 1046.5, offset: 0.4, dur: 0.2, type: "triangle", vol: 0.25 }
       ]);
     }
-
+    function playSkipAlert() {
+      triggerVibrate([380, 110, 380, 110, 480]);
+      const mp3Src = String(SKIP_MP3_URL || "").trim();
+      if (mp3Src) {
+        try {
+          if (!skipAudioPlayer) {
+            skipAudioPlayer = new Audio(mp3Src);
+            skipAudioPlayer.preload = "auto";
+          }
+          skipAudioPlayer.currentTime = 0;
+          const playPromise = skipAudioPlayer.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              playToneSequence([
+                { freq: 523.25, offset: 0.0, dur: 0.2, type: "triangle", vol: 0.35 },
+                { freq: 440.0, offset: 0.24, dur: 0.2, type: "triangle", vol: 0.35 },
+                { freq: 349.23, offset: 0.48, dur: 0.32, type: "sawtooth", vol: 0.32 }
+              ]);
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+      playToneSequence([
+        { freq: 523.25, offset: 0.0, dur: 0.2, type: "triangle", vol: 0.35 },
+        { freq: 440.0, offset: 0.24, dur: 0.2, type: "triangle", vol: 0.35 },
+        { freq: 349.23, offset: 0.48, dur: 0.32, type: "sawtooth", vol: 0.32 }
+      ]);
+    }
     function playCallAlert() {
       triggerVibrate([600, 140, 600, 140, 800, 140, 600, 140, 800]);
-
       const seq = [];
       for (let cycle = 0; cycle < 3; cycle++) {
         const base = cycle * 0.86;
@@ -1431,7 +1296,6 @@
       }
       playToneSequence(seq);
     }
-
     function saveActiveTicketState() {
       try {
         if (!activeTicketNumber) {
@@ -1441,11 +1305,12 @@
         localStorage.setItem(ACTIVE_TICKET_STORAGE_KEY, JSON.stringify({
           nomorAntrean: activeTicketNumber,
           meta: activeTicketMetaText,
-          rank: activeTicketRank
+          rank: activeTicketRank,
+          page: activeTicketPage || "waiting",
+          lastSkipAlertKey
         }));
       } catch (e) {}
     }
-
     function loadActiveTicketState() {
       try {
         const raw = localStorage.getItem(ACTIVE_TICKET_STORAGE_KEY);
@@ -1458,7 +1323,20 @@
           activeTicketNumber = String(parsed.nomorAntrean);
           activeTicketMetaText = String(parsed.meta || "");
           activeTicketRank = String(parsed.rank || "Reguler");
-          renderJagoanPage("waiting");
+          activeTicketPage = parsed.page === "called" ? "called" : "waiting";
+          lastSkipAlertKey = String(parsed.lastSkipAlertKey || "");
+          ticketNumber.textContent = activeTicketNumber;
+          ticketGreeting.textContent = getSapaanByRank(activeTicketRank);
+          if (activeTicketMetaText) {
+            ticketMeta.textContent = activeTicketMetaText;
+          }
+          if (activeTicketPage === "called") {
+            calledTicketNumber.textContent = activeTicketNumber;
+            if (activeTicketMetaText) {
+              calledTicketMeta.textContent = activeTicketMetaText;
+            }
+          }
+          renderJagoanPage(activeTicketPage);
         } else {
           renderJagoanPage("form");
         }
@@ -1466,7 +1344,6 @@
         renderJagoanPage("form");
       }
     }
-
     function renderBrandLogo(dataUrl) {
       if (dataUrl) {
         brandLogoImg.src = dataUrl;
@@ -1478,7 +1355,6 @@
         brandLogoFallback.classList.remove("hidden");
       }
     }
-
     function initBrandLogo() {
       try {
         const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
@@ -1487,7 +1363,6 @@
         renderBrandLogo("");
       }
     }
-
     uploadLogoBtn.addEventListener("click", () => logoFileInput.click());
     logoFileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1506,7 +1381,6 @@
       };
       reader.readAsDataURL(file);
     });
-
     resetLogoBtn.addEventListener("click", async () => {
       try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
       logoFileInput.value = "";
@@ -1515,24 +1389,22 @@
         await postAction({ action: "uploadLogo", src: "" });
       } catch (err) {}
     });
-
-   function getSapaanByRank(rank) {
-  const key = String(rank || "").trim().toLowerCase();
-  if (SAPAAN_RANK[key]) return SAPAAN_RANK[key];
-  if (key.includes("eagle")) return SAPAAN_RANK["eagle"];
-  if (key.includes("captain")) return SAPAAN_RANK["captain"];
-  for (const k of Object.keys(SAPAAN_RANK)) {
-    if (key.includes(k)) return SAPAAN_RANK[k];
-  }
-  return "Semangat ngejer target hari ini, Jagoan!";
-}
+    function getSapaanByRank(rank) {
+      const key = String(rank || "").trim().toLowerCase();
+      if (SAPAAN_RANK[key]) return SAPAAN_RANK[key];
+      if (key.includes("eagle")) return SAPAAN_RANK["eagle"];
+      if (key.includes("captain")) return SAPAAN_RANK["captain"];
+      for (const k of Object.keys(SAPAAN_RANK)) {
+        if (key.includes(k)) return SAPAAN_RANK[k];
+      }
+      return "Semangat ngejer target hari ini, Jagoan!";
+    }
     function renderTop10(list) {
       const items = Array.isArray(list) ? list.slice(0, 10) : [];
       if (!items.length) {
         top10ListEl.innerHTML = `<div class="empty-state">Belum ada data TOP 10 hari kemarin.</div>`;
         return;
       }
-
       top10ListEl.innerHTML = items.map((item, idx) => {
         const rankNum = Number(item.peringkat || idx + 1);
         const topThreeClass = rankNum >= 1 && rankNum <= 3 ? "top10-row top-three" : "top10-row";
@@ -1547,7 +1419,6 @@
         `;
       }).join("");
     }
-
     function arrangeQueueSkipToEnd(items) {
       const normal = [];
       const skippedToEnd = [];
@@ -1561,11 +1432,9 @@
       }
       return [...normal, ...skippedToEnd];
     }
-
     function getQueueProgressInfo(orderedItems, targetNomor) {
       const activeWaiting = orderedItems.filter(item => !isDoneCoStatus(item.status));
       const idx = activeWaiting.findIndex(item => String(item.nomorAntrean) === String(targetNomor));
-
       if (idx === -1) {
         return {
           inActiveQueue: false,
@@ -1574,7 +1443,6 @@
           afterText: "Status antrean sudah selesai / tidak dalam antrean aktif"
         };
       }
-
       if (idx === 0) {
         return {
           inActiveQueue: true,
@@ -1583,7 +1451,6 @@
           afterText: "Giliran kamu paling depan / segera dipanggil"
         };
       }
-
       const prev = activeWaiting[idx - 1];
       return {
         inActiveQueue: true,
@@ -1592,12 +1459,10 @@
         afterText: `Giliran maju setelah: ${prev.nomorAntrean} — ${prev.namaJagoan} (${idx} antrean di depanmu)`
       };
     }
-
     function getCheckedAdminsFromUI() {
       const boxes = masterAdminCheckboxes.querySelectorAll('input[type="checkbox"]:checked');
       return Array.from(boxes).map(b => String(b.value || "").trim()).filter(Boolean);
     }
-
     function applyOnShiftDisplay(list, confirmToJagoan) {
       selectedOnShiftAdmins = list.slice();
       if (confirmToJagoan) {
@@ -1609,38 +1474,30 @@
           }));
         } catch (e) {}
       }
-
       onShiftListText.textContent = selectedOnShiftAdmins.length
         ? selectedOnShiftAdmins.join(" • ")
         : "Belum ada admin on-shift dipilih";
-
       jagoanOnShiftText.textContent = (hasConfirmedOnShift && selectedOnShiftAdmins.length)
         ? selectedOnShiftAdmins.join(", ")
         : "Menunggu admin on-shift diklik & diterapkan...";
-
       const prevCaller = callerAdminSelect.value;
       const callerPool = selectedOnShiftAdmins.length ? selectedOnShiftAdmins : masterAdminList;
       callerAdminSelect.innerHTML = callerPool.length
         ? callerPool.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")
         : `<option value="">-- Belum ada admin --</option>`;
-
       if (prevCaller && callerPool.includes(prevCaller)) {
         callerAdminSelect.value = prevCaller;
       }
-
       syncUserTicketStatus(latestQueue);
     }
-
     function renderMasterAdminCheckboxes(admins) {
       const sig = JSON.stringify(admins);
       if (sig === lastAdminCheckboxesSig) return;
       lastAdminCheckboxesSig = sig;
-
       if (!admins.length) {
         masterAdminCheckboxes.innerHTML = `<span style="font-size:12px; color:var(--muted);">Tidak ada admin aktif di sheet MasterAdmin.</span>`;
         return;
       }
-
       masterAdminCheckboxes.innerHTML = admins.map(name => {
         const checked = selectedOnShiftAdmins.includes(name) ? "checked" : "";
         return `
@@ -1651,7 +1508,6 @@
         `;
       }).join("");
     }
-
     saveOnShiftBtn.addEventListener("click", async () => {
       const picked = getCheckedAdminsFromUI();
       if (!picked.length) {
@@ -1663,15 +1519,12 @@
         await postAction({ action: "setOnShiftAdmins", admins: picked });
       } catch (e) {}
     });
-
     function setupAdminFromSheet(data) {
       const rawMaster = Array.isArray(data.admins) ? data.admins : [];
       const rawOnShift = Array.isArray(data.onShiftAdmins) ? data.onShiftAdmins : [];
-
       masterAdminList = (rawMaster.length ? rawMaster : rawOnShift)
         .map(x => String(x || "").trim())
         .filter(Boolean);
-
       if (rawOnShift.length) {
         const validSheetOnShift = rawOnShift
           .map(x => String(x || "").trim())
@@ -1701,35 +1554,35 @@
         selectedOnShiftAdmins = selectedOnShiftAdmins.filter(n => masterAdminList.includes(n));
         if (!selectedOnShiftAdmins.length) hasConfirmedOnShift = false;
       }
-
       renderMasterAdminCheckboxes(masterAdminList);
       applyOnShiftDisplay(selectedOnShiftAdmins, false);
     }
-
-    function syncUserTicketStatus(orderedItems) {
+    function syncUserTicketStatus(orderedItems, isFromServerSync = false) {
       if (!activeTicketNumber) {
         renderJagoanPage("form");
         return;
       }
-
       ticketNumber.textContent = activeTicketNumber;
       ticketGreeting.textContent = getSapaanByRank(activeTicketRank);
       if (activeTicketMetaText) {
         ticketMeta.textContent = activeTicketMetaText;
       }
-
       const mine = orderedItems.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
-
       if (!mine) {
+        if (!isFromServerSync) {
+          renderJagoanPage(activeTicketPage || "waiting");
+          return;
+        }
         activeTicketNumber = null;
         activeTicketMetaText = "";
+        activeTicketPage = "form";
         userManualViewOnCalled = null;
         lastCallAlertKey = "";
+        lastSkipAlertKey = "";
         saveActiveTicketState();
         renderJagoanPage("form");
         return;
       }
-
       const rawStatus = String(mine.status || "").trim();
       const isDone = isDoneCoStatus(rawStatus);
       const isCalled = !isDone && isCallingStatus(rawStatus);
@@ -1738,9 +1591,9 @@
       const callTime = String(mine.waktuDipanggil || "").trim();
       const catatanText = String(mine.catatan || "").trim();
       const progress = getQueueProgressInfo(orderedItems, activeTicketNumber);
-
       if (isDone) {
         lastCallAlertKey = "";
+        lastSkipAlertKey = "";
         skippedInfoBanner.classList.add("hidden");
         prepReminderBox.classList.add("hidden");
         goToCalledPageBtn.classList.add("hidden");
@@ -1753,30 +1606,32 @@
         renderJagoanPage("called");
         return;
       }
-
       doneCoBlock.classList.add("hidden");
       calledActiveBlock.classList.remove("hidden");
       ticketAfterInfo.textContent = progress.afterText;
-
       if (isSkipped) {
         skippedInfoBanner.classList.remove("hidden");
         skippedReasonText.textContent = catatanText
           ? `Dipindahkan ke antrean paling akhir (${catatanText}). Tunggu giliran baru kamu.`
           : "Dipindahkan ke antrean paling akhir oleh admin. Tunggu giliran baru kamu.";
+        const currentSkipKey = `${activeTicketNumber}|${rawStatus}|${catatanText}|${progress.aheadCount}`;
+        if (currentSkipKey !== lastSkipAlertKey) {
+          lastSkipAlertKey = currentSkipKey;
+          saveActiveTicketState();
+          playSkipAlert();
+        }
       } else {
+        lastSkipAlertKey = "";
         skippedInfoBanner.classList.add("hidden");
       }
-
       if (isCalled) {
         prepReminderBox.classList.add("hidden");
         goToCalledPageBtn.classList.remove("hidden");
         ticketAdminInfo.textContent = `Dipanggil oleh: ${callerName} (Buka Halaman Panggilan)`;
-
         calledTicketNumber.textContent = activeTicketNumber;
         calledTicketMeta.textContent = activeTicketMetaText || `${mine.namaJagoan} • ${mine.shift}`;
         calledAdminName.textContent = callerName;
         calledAdminInstructionName.textContent = callerName;
-
         const currentCallKey = `${activeTicketNumber}|${callerName}|${callTime}`;
         if (currentCallKey !== lastCallAlertKey) {
           lastCallAlertKey = currentCallKey;
@@ -1784,7 +1639,6 @@
           playCallAlert();
           showSystemCallNotification(activeTicketNumber, callerName);
         }
-
         if (userManualViewOnCalled === "waiting") {
           renderJagoanPage("waiting");
         } else {
@@ -1794,7 +1648,6 @@
         lastCallAlertKey = "";
         userManualViewOnCalled = null;
         goToCalledPageBtn.classList.add("hidden");
-
         if (progress.inActiveQueue && progress.aheadCount >= 1 && progress.aheadCount <= 3) {
           const prevLabel = progress.prevItem
             ? ` (setelah ${progress.prevItem.nomorAntrean} — ${progress.prevItem.namaJagoan})`
@@ -1811,17 +1664,14 @@
             hasNotifiedPrepWindow = false;
           }
         }
-
         if (hasConfirmedOnShift && selectedOnShiftAdmins.length) {
           ticketAdminInfo.textContent = `Admin on-shift saat ini: ${selectedOnShiftAdmins.join(", ")}`;
         } else {
           ticketAdminInfo.textContent = "Menunggu admin on-shift / panggilan admin";
         }
-
         renderJagoanPage("waiting");
       }
     }
-
     function hitungJarakMeter(lat1, lng1, lat2, lng2) {
       const toRad = deg => (deg * Math.PI) / 180;
       const R = 6371000;
@@ -1833,7 +1683,6 @@
         Math.sin(dLng / 2) * Math.sin(dLng / 2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
-
     function cekLokasiDepot() {
       return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
@@ -1861,7 +1710,6 @@
         );
       });
     }
-
     function tryUnlockAdmin() {
       if (window.innerWidth < 900) {
         alert("Panel admin hanya tersedia melalui layar laptop.");
@@ -1878,12 +1726,10 @@
       adminPinInput.value = "";
       loadBootstrap();
     }
-
     unlockAdminBtn.addEventListener("click", tryUnlockAdmin);
     adminPinInput.addEventListener("keydown", e => {
       if (e.key === "Enter") tryUnlockAdmin();
     });
-
     function syncSelectPreserveValue(selectEl, optionsHtml, sig, placeholderText) {
       const currentVal = selectEl.value;
       selectEl.innerHTML = `<option value="">${placeholderText}</option>` + optionsHtml;
@@ -1892,7 +1738,6 @@
       }
       return sig;
     }
-
     function syncJagoanDatalist(jagoanList, sig) {
       const optionsHtml = jagoanList.map(item => {
         return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.rank)}</option>`;
@@ -1900,7 +1745,6 @@
       jagoanDatalist.innerHTML = optionsHtml;
       return sig;
     }
-
     async function loadBootstrap() {
       try {
         const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
@@ -1908,24 +1752,19 @@
         if (!json.ok) {
           return;
         }
-
         const data = json.data || {};
         const { jagoanList = [], shifts = [], memeList, top10List = [], queueToday = [], logoSrc = "" } = data;
-
         if (logoSrc) {
           renderBrandLogo(logoSrc);
           try { localStorage.setItem(LOGO_STORAGE_KEY, logoSrc); } catch (e) {}
         }
-
         setupAdminFromSheet(data);
-
         const nextTop10Sig = JSON.stringify(top10List);
         if (nextTop10Sig !== lastTop10Sig) {
           lastTop10Sig = nextTop10Sig;
           TOP10_LIST = top10List;
           renderTop10(TOP10_LIST);
         }
-
         if (Array.isArray(memeList) && memeList.length) {
           const nextMemeSig = JSON.stringify(memeList.map(m => m.src || m.judul || m.caption));
           if (nextMemeSig !== lastMemeSig) {
@@ -1934,7 +1773,6 @@
             idxMeme = 0;
           }
         }
-
         const nextMap = {};
         const nextExactNameMap = {};
         const jagoanSig = JSON.stringify(jagoanList);
@@ -1948,27 +1786,23 @@
         });
         jagoanMap = nextMap;
         validJagoanNameMap = nextExactNameMap;
-
         if (jagoanSig !== lastJagoanOptionsSig) {
           lastJagoanOptionsSig = syncJagoanDatalist(jagoanList, jagoanSig);
         }
-
         const shiftSig = JSON.stringify(shifts);
         const shiftHtml = shifts.map(sh => `<option value="${escapeHtml(sh)}">${escapeHtml(sh)}</option>`).join("");
         if (shiftSig !== lastShiftOptionsSig) {
           lastShiftOptionsSig = syncSelectPreserveValue(shiftSelect, shiftHtml, shiftSig, "-- Pilih Shift --");
         }
-
         latestQueue = arrangeQueueSkipToEnd(queueToday);
         updateTopStats(latestQueue);
-        syncUserTicketStatus(latestQueue);
+        syncUserTicketStatus(latestQueue, true);
         tampilkanMeme();
         if (isAdminUnlocked) {
           renderQueue(latestQueue);
         }
       } catch (e) {}
     }
-
     function updateTopStats(ordered) {
       statTotal.textContent = String(ordered.length);
       const calledItem = ordered.find(i => !isDoneCoStatus(i.status) && isCallingStatus(i.status));
@@ -1976,14 +1810,11 @@
       const doneCount = ordered.filter(i => isDoneCoStatus(i.status)).length;
       statDoneCo.textContent = String(doneCount);
     }
-
     async function postAction(payload) {
       const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
       return res.json();
     }
-
     refreshBtn.addEventListener("click", loadBootstrap);
-
     ambilBtn.addEventListener("click", async () => {
       if (activeTicketNumber) {
         const existing = latestQueue.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
@@ -1993,57 +1824,45 @@
           return;
         }
       }
-
       ensureAudioContext();
       requestSystemNotificationPermission();
       triggerVibrate(120);
-
       const rawNama = String(jagoanInput.value || "").trim();
       const shift = shiftSelect.value;
       const kendalaBase = kendalaSelect.value;
       const detailIsu = String(customIssueInput.value || "").trim();
-
       if (!rawNama || !shift) {
         alert("Isi nama jagoan dan pilih shift dulu ya.");
         return;
       }
-
       const matchedName = validJagoanNameMap[rawNama.toLowerCase()];
       if (!matchedName) {
         alert("Nama jagoan tidak ditemukan di daftar MasterJagoan. Pilih atau ketik nama yang terdaftar saja ya.");
         jagoanInput.focus();
         return;
       }
-
       const namaJagoan = matchedName;
-
       if (kendalaBase === "Lainnya (Input Isu)" && !detailIsu) {
         alert("Tuliskan detail isu kendala pada kolom yang muncul dulu ya.");
         customIssueInput.focus();
         return;
       }
-
       const kendalaFinal = kendalaBase === "Lainnya (Input Isu)"
         ? `Lainnya (Input Isu): ${detailIsu}`
         : (kendalaBase || "-");
-
       ambilBtn.disabled = true;
       ambilBtn.textContent = "Mengecek jarak ke depot...";
       locNote.textContent = "📍 Memeriksa jarak kamu terhadap area depot...";
-
       try {
         const jarakMeter = await cekLokasiDepot();
         const jarakBulat = Math.round(jarakMeter);
-
         if (jarakMeter > MAX_RADIUS_METERS) {
           locNote.textContent = `⚠️ Jarak kamu ${jarakBulat} m dari depot (maksimal ${MAX_RADIUS_METERS} m). Ambil antrean hanya di depot.`;
           alert(`Ambil antrean hanya bisa di depot (jarak kamu saat ini ${jarakBulat} m, batas ${MAX_RADIUS_METERS} m).`);
           return;
         }
-
         locNote.textContent = `✅ Terverifikasi di sekitar depot (±${jarakBulat} m).`;
         ambilBtn.textContent = "Memproses antrean...";
-
         const rank = jagoanMap[namaJagoan.toLowerCase()] || "Reguler";
         const json = await postAction({
           action: "takeTicket",
@@ -2053,34 +1872,30 @@
           kendala: kendalaFinal,
           jarakMeter: jarakBulat
         });
-
         if (!json.ok) {
           alert("Gagal ambil nomor: " + json.error);
           return;
         }
-
         const { nomorAntrean, waktuMasuk, queueToday } = json.data;
         activeTicketNumber = nomorAntrean;
         activeTicketRank = rank;
         activeTicketMetaText = `${namaJagoan} • ${rank} • Shift: ${shift} • Kendala: ${kendalaFinal} • Masuk: ${waktuMasuk}`;
+        activeTicketPage = "waiting";
         userManualViewOnCalled = null;
         lastCallAlertKey = "";
+        lastSkipAlertKey = "";
         hasNotifiedPrepWindow = false;
         saveActiveTicketState();
-
         ticketNumber.textContent = nomorAntrean;
         ticketGreeting.textContent = getSapaanByRank(rank);
         ticketMeta.textContent = activeTicketMetaText;
         renderJagoanPage("waiting");
         renderTop10(TOP10_LIST);
         tampilkanMeme();
-
         latestQueue = arrangeQueueSkipToEnd(queueToday || []);
         updateTopStats(latestQueue);
-        syncUserTicketStatus(latestQueue);
-
+        syncUserTicketStatus(latestQueue, true);
         page2WaitingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
         if (isAdminUnlocked) {
           renderQueue(latestQueue);
         }
@@ -2092,12 +1907,13 @@
         ambilBtn.textContent = "Ambil Nomor Antrean";
       }
     });
-
     ambilLagiBtn.addEventListener("click", () => {
       activeTicketNumber = null;
       activeTicketMetaText = "";
+      activeTicketPage = "form";
       userManualViewOnCalled = null;
       lastCallAlertKey = "";
+      lastSkipAlertKey = "";
       hasNotifiedPrepWindow = false;
       saveActiveTicketState();
       jagoanInput.value = "";
@@ -2108,34 +1924,27 @@
       skippedInfoBanner.classList.add("hidden");
       renderJagoanPage("form");
     });
-
     function renderQueue(items) {
       const ordered = arrangeQueueSkipToEnd(items);
       latestQueue = ordered;
       updateTopStats(ordered);
-      syncUserTicketStatus(ordered);
-
+      syncUserTicketStatus(ordered, true);
       if (!ordered.length) {
         queueList.innerHTML = `<div class="empty-state">Belum ada antrean hari ini.</div>`;
         return;
       }
-
       const activeCaller = String(callerAdminSelect.value || "").trim();
-
       queueList.innerHTML = ordered.map(item => {
         const done = isDoneCoStatus(item.status);
         const calling = !done && isCallingStatus(item.status);
         const callerName = String(item.adminPemanggil || "").trim();
         const calledByOther = calling && callerName && activeCaller && callerName !== activeCaller;
-
         const cardClass = done
           ? "queue-card is-done"
           : (calling ? "queue-card is-calling" : "queue-card");
-
         const pillClass = done
           ? "pill-status done"
           : (calling ? "pill-status calling" : "pill-status");
-
         const infoKendala = (item.kendala && item.kendala !== "-") ? ` • Kendala: <b>${escapeHtml(item.kendala)}</b>` : "";
         const infoAdmin = callerName
           ? ` • Dipanggil: <b>${escapeHtml(callerName)}</b>${item.waktuDipanggil ? ` (${escapeHtml(item.waktuDipanggil)})` : ""}`
@@ -2144,11 +1953,9 @@
         const afterText = done
           ? "Status: Selesai CO"
           : getQueueProgressInfo(ordered, item.nomorAntrean).afterText;
-
         const callBtnLabel = calledByOther
           ? `Dipanggil ${escapeHtml(callerName)}`
           : (calling ? "Panggil Ulang" : "Panggil");
-
         return `
           <div class="${cardClass}">
             <div class="queue-top">
@@ -2166,13 +1973,11 @@
         `;
       }).join("");
     }
-
     callerAdminSelect.addEventListener("change", () => {
       if (isAdminUnlocked && latestQueue.length) {
         renderQueue(latestQueue);
       }
     });
-
     window.onCall = async function(rowIndex, existingCaller, isAlreadyCalling) {
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
@@ -2192,7 +1997,6 @@
       }
       renderQueue(json.data.queueToday || []);
     };
-
     window.onSkip = async function(rowIndex) {
       if (!isAdminUnlocked) return;
       const catatan = prompt("Alasan dilewati (antrean otomatis pindah ke paling akhir):", "Dipanggil tapi belum muncul");
@@ -2204,7 +2008,6 @@
       }
       renderQueue(json.data.queueToday || []);
     };
-
     window.onComplete = async function(rowIndex) {
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
@@ -2215,7 +2018,6 @@
       }
       renderQueue(json.data.queueToday || []);
     };
-
     function tampilkanMeme() {
       if (!DAFTAR_MEME.length) {
         memeImg.classList.add("hidden");
@@ -2236,7 +2038,6 @@
       memeImg.src = item.src;
       memeCaption.textContent = item.caption || item.judul || "";
     }
-
     memeBtn.addEventListener("click", () => {
       ensureAudioContext();
       if (!DAFTAR_MEME.length) {
@@ -2246,7 +2047,6 @@
       idxMeme = (idxMeme + 1) % DAFTAR_MEME.length;
       tampilkanMeme();
     });
-
     uploadMemeAdminBtn.addEventListener("click", () => memeUploadInput.click());
     memeUploadInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -2269,7 +2069,6 @@
       };
       reader.readAsDataURL(file);
     });
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -2277,14 +2076,12 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function escapeJs(str) {
       return String(str || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/"/g, '\\"');
+        .replace(/\/g, "\\")
+        .replace(/'/g, "\'")
+        .replace(/"/g, '\"');
     }
-
     initBrandLogo();
     loadActiveTicketState();
     loadBootstrap();
