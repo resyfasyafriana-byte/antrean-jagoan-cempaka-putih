@@ -1018,8 +1018,6 @@
     const DEPOT_LAT = -6.1865984;
     const DEPOT_LNG = 106.856448;
     const MAX_RADIUS_METERS = 1500;
-    const SKIP_MP3_URL = "https://raw.githubusercontent.com/resyfasyafriana-byte/antrean-jagoan-cempaka-putih/main/skip-5s.mp3";
-
     const SAPAAN_RANK = {
       "eagle": "SELAMAT DATANG OUR EAGLE CEMPAKA TERJOSJISSSS!! selamat bekerjaa!",
       "captain": "EH EH EH ADA CAPTAIN CEMPAKA DISINI!! Master? UDAH PASTI DONK!! selamat bekerjaa!",
@@ -1028,7 +1026,6 @@
       "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
       "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
     };
-
     let DAFTAR_MEME = [];
     let TOP10_LIST = [];
     let idxMeme = 0;
@@ -1046,6 +1043,7 @@
     let userManualViewOnCalled = null;
     let lastCallAlertKey = "";
     let lastSkipAlertKey = "";
+    const SKIP_MP3_URL = "https://raw.githubusercontent.com/resyfasyafriana-byte/antrean-jagoan-cempaka-putih/main/skip-5s.mp3";
     let skipAudioPlayer = null;
     let hasNotifiedPrepWindow = false;
     let lastJagoanOptionsSig = "";
@@ -1054,7 +1052,6 @@
     let lastMemeSig = "";
     let lastTop10Sig = "";
     let sharedAudioCtx = null;
-
     const brandLogoImg = document.getElementById("brandLogoImg");
     const brandLogoFallback = document.getElementById("brandLogoFallback");
     const uploadLogoBtn = document.getElementById("uploadLogoBtn");
@@ -1116,7 +1113,6 @@
     const memePlaceholder = document.getElementById("memePlaceholder");
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
-
     function requestSystemNotificationPermission() {
       try {
         if (typeof Notification !== "undefined" && Notification.permission === "default") {
@@ -1124,7 +1120,6 @@
         }
       } catch (e) {}
     }
-
     function showSystemCallNotification(nomor, adminName) {
       try {
         if (typeof Notification !== "undefined" && Notification.permission === "granted") {
@@ -1137,7 +1132,6 @@
         }
       } catch (e) {}
     }
-
     tabTop10Btn.addEventListener("click", () => {
       ensureAudioContext();
       tabTop10Btn.classList.add("active");
@@ -1146,7 +1140,6 @@
       wrMemePanel.classList.add("hidden");
       renderTop10(TOP10_LIST);
     });
-
     tabMemeBtn.addEventListener("click", () => {
       ensureAudioContext();
       tabMemeBtn.classList.add("active");
@@ -1155,25 +1148,21 @@
       wrTop10Panel.classList.add("hidden");
       tampilkanMeme();
     });
-
     backToWaitingBtn.addEventListener("click", () => {
       ensureAudioContext();
       userManualViewOnCalled = "waiting";
       renderJagoanPage("waiting");
     });
-
     goToCalledPageBtn.addEventListener("click", () => {
       ensureAudioContext();
       userManualViewOnCalled = null;
       playCallAlert();
       renderJagoanPage("called");
     });
-
     replayAlarmBtn.addEventListener("click", () => {
       ensureAudioContext();
       playCallAlert();
     });
-
     function renderJagoanPage(pageName) {
       page1FormCard.classList.add("hidden");
       page2WaitingCard.classList.add("hidden");
@@ -1192,7 +1181,6 @@
         saveActiveTicketState();
       }
     }
-
     kendalaSelect.addEventListener("change", () => {
       if (kendalaSelect.value === "Lainnya (Input Isu)") {
         customIssueBox.classList.remove("hidden");
@@ -1202,21 +1190,17 @@
         customIssueInput.value = "";
       }
     });
-
     function isDoneCoStatus(statusText) {
       const st = String(statusText || "").trim().toLowerCase();
       return st.includes("selesai") || st.includes("done co") || st === "co";
     }
-
     function isCallingStatus(statusText) {
       return String(statusText || "").trim().toLowerCase().includes("panggil");
     }
-
     function isSkippedStatus(statusText) {
       const st = String(statusText || "").trim().toLowerCase();
       return st.includes("lewat") || st.includes("skip");
     }
-
     function ensureAudioContext() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1232,7 +1216,6 @@
         return null;
       }
     }
-
     function playToneSequence(notes) {
       const ctx = ensureAudioContext();
       if (!ctx) return;
@@ -1258,7 +1241,6 @@
         playNow();
       }
     }
-
     function triggerVibrate(pattern) {
       try {
         if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -1266,7 +1248,6 @@
         }
       } catch (e) {}
     }
-
     function playPrepBeep() {
       triggerVibrate([200, 90, 200, 90, 200]);
       playToneSequence([
@@ -1275,7 +1256,6 @@
         { freq: 1046.5, offset: 0.4, dur: 0.2, type: "triangle", vol: 0.25 }
       ]);
     }
-
     function playSkipAlert() {
       triggerVibrate([380, 110, 380, 110, 480]);
       const mp3Src = String(SKIP_MP3_URL || "").trim();
@@ -1305,7 +1285,6 @@
         { freq: 349.23, offset: 0.48, dur: 0.32, type: "sawtooth", vol: 0.32 }
       ]);
     }
-
     function playCallAlert() {
       triggerVibrate([600, 140, 600, 140, 800, 140, 600, 140, 800]);
       const seq = [];
@@ -1317,7 +1296,6 @@
       }
       playToneSequence(seq);
     }
-
     function saveActiveTicketState() {
       try {
         if (!activeTicketNumber) {
@@ -1333,7 +1311,6 @@
         }));
       } catch (e) {}
     }
-
     function loadActiveTicketState() {
       try {
         const raw = localStorage.getItem(ACTIVE_TICKET_STORAGE_KEY);
@@ -1367,7 +1344,6 @@
         renderJagoanPage("form");
       }
     }
-
     function renderBrandLogo(dataUrl) {
       if (dataUrl) {
         brandLogoImg.src = dataUrl;
@@ -1379,7 +1355,6 @@
         brandLogoFallback.classList.remove("hidden");
       }
     }
-
     function initBrandLogo() {
       try {
         const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
@@ -1388,7 +1363,6 @@
         renderBrandLogo("");
       }
     }
-
     uploadLogoBtn.addEventListener("click", () => logoFileInput.click());
     logoFileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1407,7 +1381,6 @@
       };
       reader.readAsDataURL(file);
     });
-
     resetLogoBtn.addEventListener("click", async () => {
       try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
       logoFileInput.value = "";
@@ -1416,7 +1389,6 @@
         await postAction({ action: "uploadLogo", src: "" });
       } catch (err) {}
     });
-
     function getSapaanByRank(rank) {
       const key = String(rank || "").trim().toLowerCase();
       if (SAPAAN_RANK[key]) return SAPAAN_RANK[key];
@@ -1427,7 +1399,6 @@
       }
       return "Semangat ngejer target hari ini, Jagoan!";
     }
-
     function renderTop10(list) {
       const items = Array.isArray(list) ? list.slice(0, 10) : [];
       if (!items.length) {
@@ -1448,7 +1419,6 @@
         `;
       }).join("");
     }
-
     function arrangeQueueSkipToEnd(items) {
       const normal = [];
       const skippedToEnd = [];
@@ -1462,7 +1432,6 @@
       }
       return [...normal, ...skippedToEnd];
     }
-
     function getQueueProgressInfo(orderedItems, targetNomor) {
       const activeWaiting = orderedItems.filter(item => !isDoneCoStatus(item.status));
       const idx = activeWaiting.findIndex(item => String(item.nomorAntrean) === String(targetNomor));
@@ -1490,12 +1459,10 @@
         afterText: `Giliran maju setelah: ${prev.nomorAntrean} — ${prev.namaJagoan} (${idx} antrean di depanmu)`
       };
     }
-
     function getCheckedAdminsFromUI() {
       const boxes = masterAdminCheckboxes.querySelectorAll('input[type="checkbox"]:checked');
       return Array.from(boxes).map(b => String(b.value || "").trim()).filter(Boolean);
     }
-
     function applyOnShiftDisplay(list, confirmToJagoan) {
       selectedOnShiftAdmins = list.slice();
       if (confirmToJagoan) {
@@ -1523,7 +1490,6 @@
       }
       syncUserTicketStatus(latestQueue);
     }
-
     function renderMasterAdminCheckboxes(admins) {
       const sig = JSON.stringify(admins);
       if (sig === lastAdminCheckboxesSig) return;
@@ -1542,7 +1508,6 @@
         `;
       }).join("");
     }
-
     saveOnShiftBtn.addEventListener("click", async () => {
       const picked = getCheckedAdminsFromUI();
       if (!picked.length) {
@@ -1554,7 +1519,6 @@
         await postAction({ action: "setOnShiftAdmins", admins: picked });
       } catch (e) {}
     });
-
     function setupAdminFromSheet(data) {
       const rawMaster = Array.isArray(data.admins) ? data.admins : [];
       const rawOnShift = Array.isArray(data.onShiftAdmins) ? data.onShiftAdmins : [];
@@ -1593,7 +1557,6 @@
       renderMasterAdminCheckboxes(masterAdminList);
       applyOnShiftDisplay(selectedOnShiftAdmins, false);
     }
-
     function syncUserTicketStatus(orderedItems, isFromServerSync = false) {
       if (!activeTicketNumber) {
         renderJagoanPage("form");
@@ -1628,7 +1591,6 @@
       const callTime = String(mine.waktuDipanggil || "").trim();
       const catatanText = String(mine.catatan || "").trim();
       const progress = getQueueProgressInfo(orderedItems, activeTicketNumber);
-
       if (isDone) {
         lastCallAlertKey = "";
         lastSkipAlertKey = "";
@@ -1644,11 +1606,9 @@
         renderJagoanPage("called");
         return;
       }
-
       doneCoBlock.classList.add("hidden");
       calledActiveBlock.classList.remove("hidden");
       ticketAfterInfo.textContent = progress.afterText;
-
       if (isSkipped) {
         skippedInfoBanner.classList.remove("hidden");
         skippedReasonText.textContent = catatanText
@@ -1664,7 +1624,6 @@
         lastSkipAlertKey = "";
         skippedInfoBanner.classList.add("hidden");
       }
-
       if (isCalled) {
         prepReminderBox.classList.add("hidden");
         goToCalledPageBtn.classList.remove("hidden");
@@ -1713,7 +1672,6 @@
         renderJagoanPage("waiting");
       }
     }
-
     function hitungJarakMeter(lat1, lng1, lat2, lng2) {
       const toRad = deg => (deg * Math.PI) / 180;
       const R = 6371000;
@@ -1725,7 +1683,6 @@
         Math.sin(dLng / 2) * Math.sin(dLng / 2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
-
     function cekLokasiDepot() {
       return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
@@ -1753,7 +1710,6 @@
         );
       });
     }
-
     function tryUnlockAdmin() {
       if (window.innerWidth < 900) {
         alert("Panel admin hanya tersedia melalui layar laptop.");
@@ -1770,12 +1726,10 @@
       adminPinInput.value = "";
       loadBootstrap();
     }
-
     unlockAdminBtn.addEventListener("click", tryUnlockAdmin);
     adminPinInput.addEventListener("keydown", e => {
       if (e.key === "Enter") tryUnlockAdmin();
     });
-
     function syncSelectPreserveValue(selectEl, optionsHtml, sig, placeholderText) {
       const currentVal = selectEl.value;
       selectEl.innerHTML = `<option value="">${placeholderText}</option>` + optionsHtml;
@@ -1784,7 +1738,6 @@
       }
       return sig;
     }
-
     function syncJagoanDatalist(jagoanList, sig) {
       const optionsHtml = jagoanList.map(item => {
         return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.rank)}</option>`;
@@ -1792,7 +1745,6 @@
       jagoanDatalist.innerHTML = optionsHtml;
       return sig;
     }
-
     async function loadBootstrap() {
       try {
         const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
@@ -1851,7 +1803,6 @@
         }
       } catch (e) {}
     }
-
     function updateTopStats(ordered) {
       statTotal.textContent = String(ordered.length);
       const calledItem = ordered.find(i => !isDoneCoStatus(i.status) && isCallingStatus(i.status));
@@ -1859,14 +1810,11 @@
       const doneCount = ordered.filter(i => isDoneCoStatus(i.status)).length;
       statDoneCo.textContent = String(doneCount);
     }
-
     async function postAction(payload) {
       const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
       return res.json();
     }
-
     refreshBtn.addEventListener("click", loadBootstrap);
-
     ambilBtn.addEventListener("click", async () => {
       if (activeTicketNumber) {
         const existing = latestQueue.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
@@ -1959,7 +1907,6 @@
         ambilBtn.textContent = "Ambil Nomor Antrean";
       }
     });
-
     ambilLagiBtn.addEventListener("click", () => {
       activeTicketNumber = null;
       activeTicketMetaText = "";
@@ -1977,7 +1924,6 @@
       skippedInfoBanner.classList.add("hidden");
       renderJagoanPage("form");
     });
-
     function renderQueue(items) {
       const ordered = arrangeQueueSkipToEnd(items);
       latestQueue = ordered;
@@ -2027,13 +1973,11 @@
         `;
       }).join("");
     }
-
     callerAdminSelect.addEventListener("change", () => {
       if (isAdminUnlocked && latestQueue.length) {
         renderQueue(latestQueue);
       }
     });
-
     window.onCall = async function(rowIndex, existingCaller, isAlreadyCalling) {
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
@@ -2053,7 +1997,6 @@
       }
       renderQueue(json.data.queueToday || []);
     };
-
     window.onSkip = async function(rowIndex) {
       if (!isAdminUnlocked) return;
       const catatan = prompt("Alasan dilewati (antrean otomatis pindah ke paling akhir):", "Dipanggil tapi belum muncul");
@@ -2065,7 +2008,6 @@
       }
       renderQueue(json.data.queueToday || []);
     };
-
     window.onComplete = async function(rowIndex) {
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
@@ -2076,7 +2018,6 @@
       }
       renderQueue(json.data.queueToday || []);
     };
-
     function tampilkanMeme() {
       if (!DAFTAR_MEME.length) {
         memeImg.classList.add("hidden");
@@ -2097,7 +2038,6 @@
       memeImg.src = item.src;
       memeCaption.textContent = item.caption || item.judul || "";
     }
-
     memeBtn.addEventListener("click", () => {
       ensureAudioContext();
       if (!DAFTAR_MEME.length) {
@@ -2107,7 +2047,6 @@
       idxMeme = (idxMeme + 1) % DAFTAR_MEME.length;
       tampilkanMeme();
     });
-
     uploadMemeAdminBtn.addEventListener("click", () => memeUploadInput.click());
     memeUploadInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -2130,7 +2069,6 @@
       };
       reader.readAsDataURL(file);
     });
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -2138,14 +2076,12 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function escapeJs(str) {
       return String(str || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/"/g, '\\"');
+        .split("\\").join("\\\\")
+        .split("'").join("\\'")
+        .split('"').join('\\"');
     }
-
     initBrandLogo();
     loadActiveTicketState();
     loadBootstrap();
