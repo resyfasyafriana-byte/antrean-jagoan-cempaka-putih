@@ -639,6 +639,16 @@
       background: var(--white);
       color: var(--bg-black);
     }
+    .admin-signal-bar {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
     .multi-admin-picker {
       margin-top: 12px;
       padding: 12px;
@@ -965,6 +975,7 @@
             </div>
           </div>
           <div id="adminUnlockedBox" class="hidden">
+            <div id="adminSignalBar" class="admin-signal-bar hidden"></div>
             <div class="onshift-box">
               <div class="onshift-top">
                 <div>
@@ -1052,6 +1063,12 @@
     let lastMemeSig = "";
     let lastTop10Sig = "";
     let sharedAudioCtx = null;
+    let iosAudioUnlocked = false;
+    let titleBlinkTimer = null;
+    let pendingTabAlertReplay = false;
+    const ORIGINAL_TITLE = document.title;
+    let adminSignalTimer = null;
+
     const brandLogoImg = document.getElementById("brandLogoImg");
     const brandLogoFallback = document.getElementById("brandLogoFallback");
     const uploadLogoBtn = document.getElementById("uploadLogoBtn");
@@ -1064,6 +1081,7 @@
     const jagoanOnShiftText = document.getElementById("jagoanOnShiftText");
     const masterAdminCheckboxes = document.getElementById("masterAdminCheckboxes");
     const saveOnShiftBtn = document.getElementById("saveOnShiftBtn");
+    const adminSignalBar = document.getElementById("adminSignalBar");
     const page1FormCard = document.getElementById("page1FormCard");
     const page2WaitingCard = document.getElementById("page2WaitingCard");
     const page3CalledCard = document.getElementById("page3CalledCard");
@@ -1113,6 +1131,112 @@
     const memePlaceholder = document.getElementById("memePlaceholder");
     const memeCaption = document.getElementById("memeCaption");
     const memeBtn = document.getElementById("memeBtn");
+
+    function getWibDateKey(date = new Date()) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Jakarta",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(date);
+      const y = parts.find(p => p.type === "year")?.value || "0000";
+      const m = parts.find(p => p.type === "month")?.value || "00";
+      const d = parts.find(p => p.type === "day")?.value || "00";
+      return `${y}-${m}-${d}`;
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000, retries = 1) {
+      let lastErr;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const sep = url.includes("?") ? "&" : "?";
+          const finalUrl = options.cacheBust ? `${url}${sep}_t=${Date.now()}` : url;
+          const res = await fetch(finalUrl, { ...options, signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res;
+        } catch (err) {
+          clearTimeout(timer);
+          lastErr = err;
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastErr;
+    }
+
+    function unlockIosAudioOnce() {
+      if (iosAudioUnlocked) return;
+      ensureAudioContext();
+      iosAudioUnlocked = true;
+      ["pointerdown", "touchstart", "click"].forEach(ev => {
+        document.removeEventListener(ev, unlockIosAudioOnce, true);
+      });
+    }
+    ["pointerdown", "touchstart", "click"].forEach(ev => {
+      document.addEventListener(ev, unlockIosAudioOnce, { capture: true, passive: true });
+    });
+
+    function startTabCallAlert(label = "DIPANGGIL!") {
+      pendingTabAlertReplay = true;
+      if (titleBlinkTimer) return;
+      let toggle = false;
+      titleBlinkTimer = setInterval(() => {
+        document.title = toggle ? `🔔 ${label} - ${ORIGINAL_TITLE}` : ORIGINAL_TITLE;
+        toggle = !toggle;
+      }, 900);
+    }
+
+    function stopTabCallAlert() {
+      if (titleBlinkTimer) {
+        clearInterval(titleBlinkTimer);
+        titleBlinkTimer = null;
+      }
+      document.title = ORIGINAL_TITLE;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && pendingTabAlertReplay) {
+        pendingTabAlertReplay = false;
+        stopTabCallAlert();
+        playCallAlert();
+      }
+    });
+
+    function setAdminSignalStatus(text) {
+      if (!adminSignalBar) return;
+      if (adminSignalTimer) {
+        clearInterval(adminSignalTimer);
+        adminSignalTimer = null;
+      }
+      adminSignalBar.textContent = text;
+      adminSignalBar.classList.remove("hidden");
+    }
+
+    function startAdminSyncCountdown(ticketLabel, adminName) {
+      if (!adminSignalBar) return;
+      if (adminSignalTimer) {
+        clearInterval(adminSignalTimer);
+        adminSignalTimer = null;
+      }
+      let remaining = 10;
+      adminSignalBar.classList.remove("hidden");
+      adminSignalBar.textContent = `📡 Panggilan ${ticketLabel} oleh ${adminName} terkirim • menunggu sinkron HP (±${remaining} dtk)`;
+      adminSignalTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          adminSignalBar.textContent = `📡 Panggilan ${ticketLabel} oleh ${adminName} terkirim • menunggu sinkron HP (±${remaining} dtk)`;
+        } else {
+          clearInterval(adminSignalTimer);
+          adminSignalTimer = null;
+          adminSignalBar.textContent = `✅ Sinyal antrean ${ticketLabel} aktif (polling 10 dtk berjalan)`;
+        }
+      }, 1000);
+    }
+
     function requestSystemNotificationPermission() {
       try {
         if (typeof Notification !== "undefined" && Notification.permission === "default") {
@@ -1156,11 +1280,13 @@
     goToCalledPageBtn.addEventListener("click", () => {
       ensureAudioContext();
       userManualViewOnCalled = null;
+      stopTabCallAlert();
       playCallAlert();
       renderJagoanPage("called");
     });
     replayAlarmBtn.addEventListener("click", () => {
       ensureAudioContext();
+      stopTabCallAlert();
       playCallAlert();
     });
     function renderJagoanPage(pageName) {
@@ -1303,6 +1429,7 @@
           return;
         }
         localStorage.setItem(ACTIVE_TICKET_STORAGE_KEY, JSON.stringify({
+          dateKey: getWibDateKey(),
           nomorAntrean: activeTicketNumber,
           meta: activeTicketMetaText,
           rank: activeTicketRank,
@@ -1319,7 +1446,13 @@
           return;
         }
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.nomorAntrean) {
+        if (!parsed || parsed.dateKey !== getWibDateKey()) {
+          localStorage.removeItem(ACTIVE_TICKET_STORAGE_KEY);
+          activeTicketNumber = null;
+          renderJagoanPage("form");
+          return;
+        }
+        if (parsed.nomorAntrean) {
           activeTicketNumber = String(parsed.nomorAntrean);
           activeTicketMetaText = String(parsed.meta || "");
           activeTicketRank = String(parsed.rank || "Reguler");
@@ -1579,6 +1712,7 @@
         userManualViewOnCalled = null;
         lastCallAlertKey = "";
         lastSkipAlertKey = "";
+        stopTabCallAlert();
         saveActiveTicketState();
         renderJagoanPage("form");
         return;
@@ -1594,6 +1728,7 @@
       if (isDone) {
         lastCallAlertKey = "";
         lastSkipAlertKey = "";
+        stopTabCallAlert();
         skippedInfoBanner.classList.add("hidden");
         prepReminderBox.classList.add("hidden");
         goToCalledPageBtn.classList.add("hidden");
@@ -1638,6 +1773,9 @@
           userManualViewOnCalled = null;
           playCallAlert();
           showSystemCallNotification(activeTicketNumber, callerName);
+          if (document.hidden) {
+            startTabCallAlert(`DIPANGGIL ${activeTicketNumber}`);
+          }
         }
         if (userManualViewOnCalled === "waiting") {
           renderJagoanPage("waiting");
@@ -1647,6 +1785,7 @@
       } else {
         lastCallAlertKey = "";
         userManualViewOnCalled = null;
+        stopTabCallAlert();
         goToCalledPageBtn.classList.add("hidden");
         if (progress.inActiveQueue && progress.aheadCount >= 1 && progress.aheadCount <= 3) {
           const prevLabel = progress.prevItem
@@ -1746,8 +1885,9 @@
       return sig;
     }
     async function loadBootstrap() {
+      loadActiveTicketState();
       try {
-        const res = await fetch(`${WEB_APP_URL}?action=bootstrap`);
+        const res = await fetchWithTimeout(`${WEB_APP_URL}?action=bootstrap`, { cacheBust: true }, 8000, 1);
         const json = await res.json();
         if (!json.ok) {
           return;
@@ -1811,10 +1951,16 @@
       statDoneCo.textContent = String(doneCount);
     }
     async function postAction(payload) {
-      const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
+      const res = await fetchWithTimeout(WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      }, 9000, 1);
       return res.json();
     }
-    refreshBtn.addEventListener("click", loadBootstrap);
+    refreshBtn.addEventListener("click", () => {
+      setAdminSignalStatus("↻ Memuat ulang antrean...");
+      loadBootstrap().then(() => setAdminSignalStatus("✅ Antrean tersinkronisasi."));
+    });
     ambilBtn.addEventListener("click", async () => {
       if (activeTicketNumber) {
         const existing = latestQueue.find(i => String(i.nomorAntrean) === String(activeTicketNumber));
@@ -1915,6 +2061,7 @@
       lastCallAlertKey = "";
       lastSkipAlertKey = "";
       hasNotifiedPrepWindow = false;
+      stopTabCallAlert();
       saveActiveTicketState();
       jagoanInput.value = "";
       kendalaSelect.value = "";
@@ -1965,7 +2112,7 @@
             <div class="queue-after">${escapeHtml(afterText)}</div>
             <p class="queue-meta">${escapeHtml(item.rank)} • Shift: ${escapeHtml(item.shift)}${infoKendala} • Masuk: ${escapeHtml(item.waktuMasuk)}${infoAdmin}${infoCatatan}</p>
             <div class="queue-btns">
-              <button class="btn-mini b-call" type="button" ${done ? "disabled" : ""} onclick="onCall(${item.rowIndex}, '${escapeJs(callerName)}', ${calling ? "true" : "false"})">${callBtnLabel}</button>
+              <button class="btn-mini b-call" type="button" ${done ? "disabled" : ""} onclick="onCall(${item.rowIndex}, '${escapeJs(callerName)}', ${calling ? "true" : "false"}, '${escapeJs(item.nomorAntrean)}')">${callBtnLabel}</button>
               <button class="btn-mini b-skip" type="button" ${done ? "disabled" : ""} onclick="onSkip(${item.rowIndex})">Lewati (Ke Akhir)</button>
               <button class="btn-mini b-done" type="button" ${done ? "disabled" : ""} onclick="onComplete(${item.rowIndex})">Selesai CO</button>
             </div>
@@ -1978,7 +2125,7 @@
         renderQueue(latestQueue);
       }
     });
-    window.onCall = async function(rowIndex, existingCaller, isAlreadyCalling) {
+    window.onCall = async function(rowIndex, existingCaller, isAlreadyCalling, nomorAntrean = "") {
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
       if (!adminName) {
@@ -1989,34 +2136,43 @@
         const yakin = confirm(`Antrean ini sedang dipanggil oleh ${existingCaller}. Yakin mau ambil alih panggilan ke ${adminName}?`);
         if (!yakin) return;
       }
+      setAdminSignalStatus(`📡 Mengirim panggilan ${nomorAntrean || ""} ke server...`);
       const json = await postAction({ action: "callTicket", rowIndex, adminName });
       if (!json.ok) {
+        setAdminSignalStatus(`⚠️ Gagal memanggil: ${json.error}`);
         alert("Gagal memanggil: " + json.error);
         await loadBootstrap();
         return;
       }
       renderQueue(json.data.queueToday || []);
+      startAdminSyncCountdown(nomorAntrean || `#${rowIndex}`, adminName);
     };
     window.onSkip = async function(rowIndex) {
       if (!isAdminUnlocked) return;
       const catatan = prompt("Alasan dilewati (antrean otomatis pindah ke paling akhir):", "Dipanggil tapi belum muncul");
       if (catatan === null) return;
+      setAdminSignalStatus("📡 Mengirim status lewati ke server...");
       const json = await postAction({ action: "skipTicket", rowIndex, catatan, moveToEnd: true });
       if (!json.ok) {
+        setAdminSignalStatus(`⚠️ Gagal melewati antrean: ${json.error}`);
         alert("Gagal melewati antrean: " + json.error);
         return;
       }
       renderQueue(json.data.queueToday || []);
+      setAdminSignalStatus("✅ Antrean dipindahkan ke paling akhir.");
     };
     window.onComplete = async function(rowIndex) {
       if (!isAdminUnlocked) return;
       const adminName = String(callerAdminSelect.value || "").trim();
+      setAdminSignalStatus("📡 Menandai Selesai CO...");
       const json = await postAction({ action: "completeTicket", rowIndex, adminName });
       if (!json.ok) {
+        setAdminSignalStatus(`⚠️ Gagal memperbarui status: ${json.error}`);
         alert("Gagal memperbarui status: " + json.error);
         return;
       }
       renderQueue(json.data.queueToday || []);
+      setAdminSignalStatus("✅ Status diperbarui menjadi Selesai CO.");
     };
     function tampilkanMeme() {
       if (!DAFTAR_MEME.length) {
