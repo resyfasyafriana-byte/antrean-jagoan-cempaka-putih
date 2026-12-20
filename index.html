@@ -1030,11 +1030,11 @@
     const DEPOT_LNG = 106.856448;
     const MAX_RADIUS_METERS = 1500;
     const SAPAAN_RANK = {
-      "eagle": "SELAMAT DATANG OUR EAGLE CEMPAKA TERJOSJISSSS!! selamat bekerjaa!",
-      "captain": "EH EH EH ADA CAPTAIN CEMPAKA DISINI!! Master? UDAH PASTI DONK!! selamat bekerjaa!",
+      "eagle": "WELCOME EAGLE CEMPAKA!! selamat bekerjaa semoga hari mu menyenangkan!",
+      "captain": "MASTER YA INI! HITAM SUDAH PASTI! Have fun capt!",
       "master": "Selamat Bekerja BAGINDA MASTER JOSJISS!",
       "star": "LAGI NGEJER DASHBOARD HITAM YA STAR?? SEMANGAT!!",
-      "reguler": "eh siapa ini? ada REGULER disini HIHUU! semangat ya atau SPV mu yang mantab ini jadi sumala",
+      "reguler": "eh siapa ini? ada REGULER disini HIHUU! kapan kuningnya ini?",
       "back up": "Welcome Back UP! Semoga hari ini gacorr yaa!"
     };
     let DAFTAR_MEME = [];
@@ -1540,11 +1540,12 @@
       }
       top10ListEl.innerHTML = items.map((item, idx) => {
         const rankNum = Number(item.peringkat || idx + 1);
+        const rankLabel = rankNum === 1 ? '👑' : escapeHtml(item.peringkat || idx + 1);
         const topThreeClass = rankNum >= 1 && rankNum <= 3 ? "top10-row top-three" : "top10-row";
         return `
-          <div class="${topThreeClass}">
-            <div class="top10-left">
-              <span class="rank-badge">${escapeHtml(item.peringkat || idx + 1)}</span>
+        <div class="${topThreeClass}">
+        <div class="top10-left">
+      <span class="rank-badge">${rankLabel}</span>
               <span class="top10-name">${escapeHtml(item.namaJagoan)}</span>
             </div>
             <span class="top10-cups">${escapeHtml(item.totalCup)} cup</span>
